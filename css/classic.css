@@ -7,7 +7,7 @@
 	Version 26
 	By Jim Robertus www.thelcars.com
 	Last modified: 2026 Jul 18
-	
+
 */
 
 :root {
@@ -193,6 +193,18 @@ input, textarea, button, select {
 }
 
 @font-face {
+	font-family: 'Helvetica Ultra Compressed';
+	font-weight: 400;
+	src: url('../assets/fonts/Helvetica-Ultra-Compressed.otf') format('opentype'),
+}
+
+@font-face {
+	font-family: 'Helvetica Ultra Compressed';
+	font-weight: 700;
+	src: url('../assets/fonts/Helvetica-Ultra-Compressed.otf') format('opentype'),
+}
+
+@font-face {
 	font-family: 'Antonio';
 	font-weight: 400;
 	src: url('../assets/fonts/Antonio-Regular.woff2') format('woff2'),
@@ -215,7 +227,7 @@ body	{
 	padding-top: 10px;
 	padding-left: 5px;
 	background-color: black;
-	font-family: 'Antonio', 'Arial Narrow', 'Avenir Next Condensed', sans-serif;
+	font-family: 'Antonio', 'Arial Narrow', 'Avenir Next Condensed', 'Helvetica Ultra Compressed', sans-serif;
 	font-weight: 400;
 	line-height: 1.5;
 	color: var(--font-color);
