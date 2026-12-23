@@ -127,7 +127,7 @@
 		--radius-bottom: 100px 0 0 0;
 		--radius-content-top: 0 0 0 40px;
 		--radius-content-bottom: 40px 0 0 0;
-		--bar-height: 20px;	
+		--bar-height: 20px;
 	}
 }
 
@@ -139,7 +139,7 @@
 	}
 }
 
-@media (width <= 750px)	{ 
+@media (width <= 750px)	{
 	:root {
 		--lfw: 120px;
 		--panel-1-height: 100px;
@@ -195,15 +195,15 @@ input, textarea, button, select {
 @font-face {
 	font-family: 'Antonio';
 	font-weight: 400;
-	src: url('Antonio-Regular.woff2') format('woff2'),
-			 url('Antonio-Regular.woff') format('woff');
+	src: url('../assets/fonts/Antonio-Regular.woff2') format('woff2'),
+			 url('../assets/fonts/Antonio-Regular.woff') format('woff');
 }
 
 @font-face {
 	font-family: 'Antonio';
 	font-weight: 700;
-	src: url('Antonio-Bold.woff2') format('woff2'),
-			 url('Antonio-Bold.woff') format('woff')
+	src: url('../assets/fonts/Antonio-Bold.woff2') format('woff2'),
+			 url('../assets/fonts/Antonio-Bold.woff') format('woff')
 }
 
 html {
@@ -370,7 +370,7 @@ a:active {
 	position: absolute;
 	left: 0;
 	bottom: var(--bar-height);
-	z-index: -1;	
+	z-index: -1;
 }
 
 .right-frame-top::after {
@@ -834,7 +834,7 @@ button:active {
 nav {
 	display: flex;
 	flex-wrap: wrap;
-	align-self: center;	
+	align-self: center;
 	width: calc(var(--nav-width) + var(--nav-width) + 1rem);
 	justify-content: flex-end;
 	column-gap: .5rem;
@@ -866,7 +866,7 @@ nav {
   0%,
   69.99% {
     opacity: 1;
-  }    
+  }
   70%,
   100% {
     opacity: 0;
@@ -876,19 +876,19 @@ nav {
 @keyframes button-2-animation {
   0%,
   9.99% {
-    background-color: black;    
+    background-color: black;
   }
   10%,
   49.99% {
-    background-color: var(--butterscotch);    
+    background-color: var(--butterscotch);
   }
   50%,
   79.99% {
-    background-color: #f0ba9d;    
+    background-color: #f0ba9d;
   }
   80%,
   94.99% {
-    background-color: var(--red);    
+    background-color: var(--red);
   }
   95%,
   100% {
@@ -899,11 +899,11 @@ nav {
 @keyframes button-4-animation {
   0%,
   49.99% {
-    background-color: var(--red); 
+    background-color: var(--red);
   }
   50%,
   79.99% {
-    background-color: var(--bluey);    
+    background-color: var(--bluey);
   }
   80%,
   100% {
@@ -927,9 +927,9 @@ nav button	{
 	text-decoration: none;
 	text-transform: uppercase;
 	color: black;
-	-webkit-touch-callout: none; 
-  	-webkit-user-select: none; 
-	-ms-user-select: none; 
+	-webkit-touch-callout: none;
+  	-webkit-user-select: none;
+	-ms-user-select: none;
 	user-select: none;
 
 	@media (width <= 1300px) {
@@ -979,9 +979,9 @@ nav button	{
 	text-decoration: none;
 	text-transform: uppercase;
 	color: black;
-	-webkit-touch-callout: none; 
-	-webkit-user-select: none; 
-  	-ms-user-select: none; 
+	-webkit-touch-callout: none;
+	-webkit-user-select: none;
+  	-ms-user-select: none;
   	user-select: none;
 }
 
@@ -989,7 +989,7 @@ nav button	{
 	display: flex;
 	flex-wrap: wrap;
 	gap: 0.6rem;
-	margin-block: 2rem; 
+	margin-block: 2rem;
 }
 
 .justify-space-between	{
@@ -1029,10 +1029,10 @@ nav button	{
 	text-decoration: none;
 	text-transform: uppercase;
 	color: black;
-	-webkit-touch-callout: none; 
-	-webkit-user-select: none; 
-	-ms-user-select: none; 
-	user-select: none; 
+	-webkit-touch-callout: none;
+	-webkit-user-select: none;
+	-ms-user-select: none;
+	user-select: none;
 }
 
 .sidebar-nav button,
@@ -1044,7 +1044,7 @@ nav button	{
 	width: var(--lfw);
 	background-color: var(--button-color-sidebar);
 	border-radius: 0;
-	border-bottom: var(--panel-border);	
+	border-bottom: var(--panel-border);
 	padding: var(--left-frame-padding);
 	text-decoration: none;
 	text-align: right;
@@ -1060,7 +1060,7 @@ nav button	{
 #topBtn {
   display: none;
   position: fixed;
-  bottom: 0; 
+  bottom: 0;
   z-index: 99;
   border-radius: 0;
   border-top: var(--panel-border);
@@ -1119,9 +1119,9 @@ nav button	{
 	text-transform: uppercase;
 	font-weight: bold;
 	color: black;
-	-webkit-touch-callout: none; 
-	-webkit-user-select: none; 
-	-ms-user-select: none; 
+	-webkit-touch-callout: none;
+	-webkit-user-select: none;
+	-ms-user-select: none;
 	user-select: none;
 
 	@media (width <= 390px) {
@@ -1165,11 +1165,11 @@ nav button	{
 @keyframes panel-1-color-change {
   0%,
   49.99% {
-    background-color: var(--african-violet);    
+    background-color: var(--african-violet);
   }
   50%,
   100% {
-    background-color: var(--orange);    
+    background-color: var(--orange);
   }
 }
 
@@ -1186,9 +1186,9 @@ nav button	{
 	border-bottom: var(--panel-border);
 	text-decoration: none;
 	color: black;
-	-webkit-touch-callout: none; 
-	-webkit-user-select: none; 
-	-ms-user-select: none; 
+	-webkit-touch-callout: none;
+	-webkit-user-select: none;
+	-ms-user-select: none;
 	user-select: none;
 	animation: panel-1-color-change 5500ms infinite;
 }
@@ -1298,7 +1298,7 @@ button[class^="panel-"] {
 	position: absolute;
 	left: 0;
 	top: var(--bar-height);
-	z-index: -1;	
+	z-index: -1;
 }
 
 .right-frame::after {
@@ -1401,7 +1401,7 @@ h4 {
 	width: fit-content;
 	padding-inline: .5rem;
 	padding-bottom: .5rem;
-	background-color: black; 
+	background-color: black;
 }
 
 p {
@@ -1558,7 +1558,7 @@ code {
 	color: black;
 }
 
-@keyframes blink { 
+@keyframes blink {
 	0% {opacity: 0}
 	49%{opacity: 0}
 	50% {opacity: 1}
@@ -1576,7 +1576,7 @@ code {
 	animation: blink 1s infinite;
 }
 
-@keyframes pulse { 
+@keyframes pulse {
 	0% {filter: brightness(1.0)}
 	50% {filter: brightness(.25)}
 }
@@ -1607,9 +1607,9 @@ code {
 	width: 100%;
 	padding-right: 2.75rem;
 	padding-left: 1.5rem;
-	border-radius: 100vmax;	
+	border-radius: 100vmax;
 	background-color: var(--butterscotch);
-	border-left: solid 2.5rem var(--subdued-sienna); 
+	border-left: solid 2.5rem var(--subdued-sienna);
 	text-align: left;
 	font-size: 1.4rem;
 	font-weight: bold;
@@ -1617,7 +1617,7 @@ code {
 	color: black;
 	cursor: pointer;
 	position: relative;
-	
+
 	@media (width <= 700px) {
 		font-size: 1.2rem;
 	}
@@ -1656,7 +1656,7 @@ code {
 	transform: rotate(90deg);
 	transition: 0.4s;
 	font-weight: bold;
-	color: black;    
+	color: black;
 }
 
 .active:after {
@@ -1805,7 +1805,7 @@ code {
 	}
 	@media (width <= 540px) {
 		--text-bar-height: 24px;
-		--text-bar-spacing: 8px;		
+		--text-bar-spacing: 8px;
 		border-right-width: 24px;
 		border-left-width: 24px;
 	}
@@ -1893,7 +1893,7 @@ code {
 	width: fit-content;
 	background: linear-gradient(var(--primary-color) 56%, var(--secondary-color) 44%);
 	border-radius: 50px 25px 0 50px;
-	position: relative;	
+	position: relative;
 	--primary-color: var(--butterscotch);
 	--secondary-color: var(--almond-creme);
 	--accent-color: var(--subdued-sienna);
@@ -1911,7 +1911,7 @@ code {
 		--frame-height: 18px;
 		--spacers: 0.3rem;
 		border-radius: 24px 15px 0 24px;
-		
+
 	}
 }
 
@@ -1924,7 +1924,7 @@ code {
 	position: absolute;
 	right: 0;
 	top: 0;
-	
+
 	@media (width <= 540px) {
 		height: 20px;
 	}
