@@ -15,7 +15,7 @@
 	color-scheme: dark;
 	--lcars-width: 100%;
 	--lfw: 240px;
-	--african-violet: #baa4e5;
+	/* --african-violet: #baa4e5;
 	--almond: #d29b7f;
 	--almond-creme: #fcc19f;
 	--barley: #edb378;
@@ -29,35 +29,37 @@
 	--orange: #eb943a;
 	--red: #cf4f4f;
 	--subdued-sienna: #c47d69;
-	--true-mauve: #c082a9;
-	--left-frame-top-color: var(--bluey);
-	--left-frame-color: var(--almond);
+	--true-mauve: #c082a9; */
+
+
+	/* --left-frame-top-color: var(--bluey); */
+	/* --left-frame-color: var(--almond); */
 	--left-frame-padding: 0.75rem;
-	--corner-color-top: var(--bluey);
-	--corner-color-bottom: var(--red);
+	/* --corner-color-top: var(--bluey); */
+	/* --corner-color-bottom: var(--red); */
 	--panel-1-height: 160px;
-	--panel-1-color: var(--african-violet);
-	--panel-2-color: var(--bluey);
-	--panel-4-color: var(--red);
-	--panel-5-color: var(--orange);
-	--panel-6-color: var(--butterscotch);
-	--panel-7-color: var(--bluey);
-	--panel-top-button-color: var(--african-violet);
+	/* --panel-1-color: var(--african-violet); */
+	/* --panel-2-color: var(--bluey); */
+	/* --panel-4-color: var(--red); */
+	/* --panel-5-color: var(--orange); */
+	/* --panel-6-color: var(--butterscotch); */
+	/* --panel-7-color: var(--bluey); */
+	/* --panel-top-button-color: var(--african-violet); */
 	--bar-height: 28px;
 	--bar-1-6-width: 40%;
 	--bar-2-7-width: 4%;
 	--bar-3-8-width: 17%;
 	--bar-5-10-width: 4%;
-	--bar-1-color: var(--bluey);
-	--bar-2-color: var(--orange);
-	--bar-3-color: var(--african-violet);
-	--bar-4-color: var(--african-violet);
-	--bar-5-color: var(--red);
-	--bar-6-color: var(--red);
-	--bar-7-color: var(--butterscotch);
-	--bar-8-color: var(--red);
-	--bar-9-color: var(--african-violet);
-	--bar-10-color: var(--butterscotch);
+	/* --bar-1-color: var(--bluey); */
+	/* --bar-2-color: var(--orange); */
+	/* --bar-3-color: var(--african-violet); */
+	/* --bar-4-color: var(--african-violet); */
+	/* --bar-5-color: var(--red); */
+	/* --bar-6-color: var(--red); */
+	/* --bar-7-color: var(--butterscotch); */
+	/* --bar-8-color: var(--red); */
+	/* --bar-9-color: var(--african-violet); */
+	/* --bar-10-color: var(--butterscotch); */
 	--radius-top: 0 0 0 160px;
 	--radius-bottom: 160px 0 0 0;
 	--radius-content-top: 0 0 0 60px;
@@ -74,30 +76,30 @@
 		3. blockquote border color
 		4. border color of images with the *border* class
 */
-	--font-color: var(--african-violet);
+	/* --font-color: var(--african-violet); */
 	--sub-fonts: 0.875rem;
 	--dc-font-size: 0.875rem;
 	--dc-row-height: calc(var(--dc-font-size) + 0.125rem);
-	--banner-color: var(--orange);
-	--data-cascade-color: var(--orange);
+	/* --banner-color: var(--orange); */
+	/* --data-cascade-color: var(--orange); */
 	--light-color: white;
-	--h1-color: var(--african-violet);
-	--h2-color: var(--african-violet);
-	--h3-color: var(--african-violet);
-	--h4-color: var(--african-violet);
-	--link-color: var(--african-violet);
-	--code-color: var(--african-violet);
+	/* --h1-color: var(--african-violet); */
+	/* --h2-color: var(--african-violet); */
+	/* --h3-color: var(--african-violet); */
+	/* --h4-color: var(--african-violet); */
+	/* --link-color: var(--african-violet); */
+	/* --code-color: var(--african-violet); */
 	--nav-width: 240px;
-	--nav-1-color: var(--bluey);
-	--nav-2-color: var(--butterscotch);
-	--nav-3-color: var(--orange);
-	--nav-4-color: var(--red);
-	--button-color: var(--african-violet);
-	--button-color-sidebar: var(--red);
-	--lcars-bar-color: var(--butterscotch);
-	--lcars-bar-start-color: var(--subdued-sienna);
-	--lcars-bar-end-color: var(--subdued-sienna);
-	--lcars-bar-text-color: var(--barley);
+	/* --nav-1-color: var(--bluey); */
+	/* --nav-2-color: var(--butterscotch); */
+	/* --nav-3-color: var(--orange); */
+	/* --nav-4-color: var(--red); */
+	/* --button-color: var(--african-violet); */
+	/* --button-color-sidebar: var(--red); */
+	/* --lcars-bar-color: var(--butterscotch); */
+	/* --lcars-bar-start-color: var(--subdued-sienna); */
+	/* --lcars-bar-end-color: var(--subdued-sienna); */
+	/* --lcars-bar-text-color: var(--barley); */
 }
 
 .brighter {
