@@ -1,0 +1,15 @@
+.side-menu {
+    flex: 1;
+    margin-inline: auto;
+    max-width: 23%;
+    /* transform: scale(0.5, 0.5); */
+    zoom: 70%
+}
+
+.mod-long {
+    width: 100%;
+}
+
+.mod-tiny {
+    min-height: 95px;
+}
