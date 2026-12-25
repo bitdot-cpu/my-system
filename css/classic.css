@@ -14,7 +14,7 @@
 	font-size: 1.375rem;
 	color-scheme: dark;
 	--lcars-width: 100%;
-	--lfw: 240px;
+	--lfw: clamp(200px, 16vw, 280px);
 	/* --african-violet: #baa4e5;
 	--almond: #d29b7f;
 	--almond-creme: #fcc19f;
@@ -37,7 +37,7 @@
 	--left-frame-padding: 0.75rem;
 	/* --corner-color-top: var(--bluey); */
 	/* --corner-color-bottom: var(--red); */
-	--panel-1-height: 160px;
+	--panel-1-height: clamp(120px, 11vh, 160px);
 	/* --panel-1-color: var(--african-violet); */
 	/* --panel-2-color: var(--bluey); */
 	/* --panel-4-color: var(--red); */
@@ -45,7 +45,9 @@
 	/* --panel-6-color: var(--butterscotch); */
 	/* --panel-7-color: var(--bluey); */
 	/* --panel-top-button-color: var(--african-violet); */
-	--bar-height: 28px;
+	--bar-height: clamp(16px, 1.5vw, 28px);
+	--corner-size: clamp(44px, 4vw, 60px);
+	--radius-size: clamp(80px, 9vw, 160px);
 	--bar-1-6-width: 40%;
 	--bar-2-7-width: 4%;
 	--bar-3-8-width: 17%;
@@ -60,10 +62,10 @@
 	/* --bar-8-color: var(--red); */
 	/* --bar-9-color: var(--african-violet); */
 	/* --bar-10-color: var(--butterscotch); */
-	--radius-top: 0 0 0 160px;
-	--radius-bottom: 160px 0 0 0;
-	--radius-content-top: 0 0 0 60px;
-	--radius-content-bottom: 60px 0 0 0;
+	--radius-top: 0 0 0 var(--radius-size);
+	--radius-bottom: var(--radius-size) 0 0 0;
+	--radius-content-top: 0 0 0 var(--corner-size);
+	--radius-content-bottom: var(--corner-size) 0 0 0;
 	--panel-border: 0.25rem solid black;
 	--bar-border: 0.35rem solid black;
 	--bar-cut-width: 34%;
@@ -378,8 +380,8 @@ a:active {
 .right-frame-top::before {
 	content: '';
 	display: block;
-	width: 60px;
-	height: 60px;
+	width: var(--corner-size);
+	height: var(--corner-size);
 	background-color: var(--corner-color-top);
 	position: absolute;
 	left: 0;
@@ -390,8 +392,8 @@ a:active {
 .right-frame-top::after {
 	content: '';
 	display: block;
-	width: 60px;
-	height: 60px;
+	width: var(--corner-size);
+	height: var(--corner-size);
 	background-color: black;
 	border-radius: var(--radius-content-top);
 	position: absolute;
@@ -1306,8 +1308,8 @@ button[class^="panel-"] {
 .right-frame::before {
 	content: '';
 	display: block;
-	width: 60px;
-	height: 60px;
+	width: var(--corner-size);
+	height: var(--corner-size);
 	background-color: var(--corner-color-bottom);
 	position: absolute;
 	left: 0;
@@ -1318,8 +1320,8 @@ button[class^="panel-"] {
 .right-frame::after {
 	content: '';
 	display: block;
-	width: 60px;
-	height: 60px;
+	width: var(--corner-size);
+	height: var(--corner-size);
 	background-color: black;
 	border-radius: var(--radius-content-bottom);
 	position: absolute;
