@@ -2,6 +2,7 @@
 *,
 *::before,
 *::after {
+    /* also in classic.css */
     box-sizing: border-box;
 }
 

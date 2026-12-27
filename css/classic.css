@@ -1077,7 +1077,7 @@ nav button	{
   display: none;
   position: fixed;
   bottom: 0;
-  z-index: 99;
+  z-index: 10;
   border-radius: 0;
   border-top: var(--panel-border);
   border-right: none;
@@ -1121,7 +1121,9 @@ nav button	{
 	display: flex;
 	flex-direction: column;
 	position: relative;
-	align-items: flex-end;
+	/* Text position */
+	align-items: flex-start;
+	justify-content: flex-end;
 	width: 280px;
 	height: 64px;
 	padding-right: 0.75rem;
@@ -1130,7 +1132,7 @@ nav button	{
 	border-radius: 0 32px 32px 0;
 	background-color: var(--button-color);
 	line-height: 1.175;
-	text-align: left;
+	text-align: left; /* useless and stupid and a failiure of a line, a sorry pitiful dissapointment with respect to the history of css */
 	text-decoration: none;
 	text-transform: uppercase;
 	font-weight: bold;
