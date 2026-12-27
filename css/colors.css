@@ -50,6 +50,20 @@
     --lcars-bar-text-color: var(--barley);
 }
 
+/* my own additions */
+:root {
+    --black: #000000;
+}
+.font-black {
+    color: var(--black) !important;
+}
+
+.button-black,
+.background-black,
+.bullet-black::before {
+    background-color: var(--black) !important;
+}
+
 /* classic.css copy */
 :root {
     /* font-size: 1.375rem;
@@ -144,7 +158,7 @@
 
 .button-african-violet,
 .background-african-violet,
-.bullet-african-violet {
+.bullet-african-violet::before {
     background-color: var(--african-violet) !important;
 }
 
@@ -204,7 +218,7 @@
 
 .button-dirty-mauve,
 .background-dirty-mauve,
-.bullet-dirty-mauve {
+.bullet-dirty-mauve::before {
     background-color: var(--dirty-mauve) !important;
 }
 
@@ -214,7 +228,7 @@
 
 .button-dusty-mauve,
 .background-dusty-mauve,
-.bullet-dusty-mauve {
+.bullet-dusty-mauve::before {
     background-color: var(--dusty-mauve) !important;
 }
 

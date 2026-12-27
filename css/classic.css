@@ -2096,8 +2096,8 @@ code {
 	background-color: black;
 }
 
-/* Colors custom classes */
-
+/* Colors custom classes (duplicated in colors.css) */
+/*
 .font-african-violet {
 	color: var(--african-violet) !important;
 }
@@ -2256,7 +2256,7 @@ code {
 .background-violet-creme,
 .bullet-violet-creme::before {
 	background-color: var(--violet-creme) !important;
-}
+} */
 
 footer {
 	margin-top: 2.5vw;
