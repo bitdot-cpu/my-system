@@ -25,8 +25,8 @@ function playSoundAndRedirect(audioId, url) {
 function goToAnchor(anchorId) {
   window.location.hash = anchorId;
 }
-function playSound() {
-    document.getElementById("audio4").play();
+function playSound(audioId = "audio4") {
+    document.getElementById(audioId).play();
 }
 // Accordion drop-down
 var acc = document.getElementsByClassName("accordion");
@@ -40,7 +40,7 @@ for (i = 0; i < acc.length; i++) {
       accordionContent.style.maxHeight = null;
     } else {
       accordionContent.style.maxHeight = accordionContent.scrollHeight + "px";
-    } 
+    }
   });
 }
 // LCARS keystroke sound (not to be used with hyperlinks)
