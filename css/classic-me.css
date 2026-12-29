@@ -1,3 +1,10 @@
+.no-animations *,
+.no-animations *::before,
+.no-animations *::after {
+    animation: none !important;
+    transition: none !important;
+}
+
 :root {
     --side-menu-width: clamp(260px, 28vw, 370px);
     /* clamp(260px, 31vw, 400px); /* clamp(200px, 18vw, 280px); /* clamp(30%, 25vw, 70%) // 17% 23% */
@@ -11,9 +18,9 @@
     , 1.21); */
 }
 
-.side-menu {
+#side-menu {
     margin-inline: auto;
-    max-width: var(--side-menu-width);
+    width: var(--side-menu-width);
     zoom: var(--side-menu-zoom);
     background-color: black;
     align-content: space-between;
@@ -21,15 +28,54 @@
     height: calc((100vh) / (var(--side-menu-zoom)));
     padding-top: 10px;
     padding-bottom: 10px;
-    top: 0; /* apparently needed */
+    top: 0;
+    /* apparently needed */
 
     position: fixed;
     z-index: 100;
 }
 
-.side-menu-whitespace {
+#side-menu,
+#side-menu-whitespace,
+#side-menu-top-sweep,
+#side-menu-bottom-sweep {
+    transition: all .3s;
+}
+
+#side-menu.is-collapsed,
+#side-menu-whitespace.is-collapsed,
+#side-menu-top-sweep.is-collapsed,
+#side-menu-bottom-sweep.is-collapsed {
+    max-width: 0;
+    overflow: hidden;
+}
+
+.is-blinking {
+	animation: 0.3s blink 2;
+}
+
+#side-menu-whitespace {
     max-width: var(--side-menu-width);
     zoom: var(--side-menu-zoom);
+}
+
+@media (width <=780px) {
+    :root {
+        --side-menu-width: clamp(260px, 70vw, 400px);
+    }
+
+    #side-menu-whitespace {
+        max-width: 0;
+        overflow: hidden;
+    }
+
+    #side-menu {
+        box-shadow: 0 0 0 100vmax rgba(0, 0, 0, 0.6);
+    }
+
+    #side-menu.is-collapsed {
+        box-shadow: 0 0 0 100vmax rgba(0, 0, 0, 0);
+    }
 }
 
 #side-menu-top-sweep,
@@ -58,8 +104,9 @@
     padding-left: 5px;
 
     /* height: calc(68.65vh * (1 + var(--side-menu-zoom))); */
-    height: calc( (100vh - 20px - (2 * (10px + var(--side-menu-sweep-height)))) / (var(--side-menu-zoom)) );
+    height: calc((100vh - 20px - (2 * (10px + var(--side-menu-sweep-height)))) / (var(--side-menu-zoom)));
     overflow: scroll;
+    overscroll-behavior: contain;
     scrollbar-width: none;
 }
 
@@ -75,14 +122,6 @@
     font-size: 1.375rem;
 }
 
-/* TODO: Side menu on displays less than 800px wide (temporarily hidden) */
-/* @media (width <=800px) {
-
-    .side-menu,
-    .side-menu-whitespace {
-        display: none;
-    }
-} */
 
 .mod-long {
     width: 100%;
