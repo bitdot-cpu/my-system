@@ -1814,6 +1814,8 @@ code {
 	border-left: 40px solid var(--lcars-bar-start-color);
 	--text-bar-height: 40px;
 	--text-bar-spacing: 14px;
+	/* gap for multiple spans in one bar */
+	gap: 3em;
 
 	@media (width <= 950px) {
 		--text-bar-height: 30px;

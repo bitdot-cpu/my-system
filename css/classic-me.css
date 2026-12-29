@@ -16,6 +16,8 @@
     /* --side-menu-content-zoom: clamp(0.82,
         calc(-0.101818 + 0.099272727vw),
     , 1.21); */
+
+    --entry-padding: 1rem;
 }
 
 #side-menu {
@@ -136,4 +138,114 @@
 
 .gap {
     margin-top: var(--divider-height);
+}
+
+
+.entry-content {
+    display: flex;
+}
+
+.entry .lcars-text-bar {
+    margin-bottom: var(--entry-padding);
+}
+.entry .lcars-bar {
+    margin-top: var(--entry-padding);
+}
+
+.entry:hover {
+    cursor: pointer;
+}
+
+.entry:hover .entry-content,
+.entry:hover .lcars-text-bar,
+.entry:hover .lcars-bar {
+    filter: brightness(115%);
+}
+.entry:active .entry-content,
+.entry:active .lcars-text-bar,
+.entry:active .lcars-bar {
+    filter: brightness(85%);
+}
+
+.entry img {
+    margin-top: auto;
+    margin-bottom: auto;
+    /* display: block;
+    max-width: 100%;
+    height: auto; */
+}
+
+.entry .pics-right,
+.entry .pics-left {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    width: 13vw;
+    align-content: center;
+}
+
+
+/* .entry .pics-right {
+    float: right;
+    clear: both;
+} */
+
+/* .entry .pics-left {
+    float: left;
+} */
+
+.entry-text {
+    margin-left: var(--entry-padding);
+    height: 100%;
+}
+
+@media (width <=1000px) {
+    /* negates classic.css */
+    .entry .pics-right,
+    .entry .pics-left {
+        margin: 0;
+        float: none;
+        width: 13vw;
+    }
+
+    .entry .pics-right img,
+    .entry .pics-left img {
+        margin-top: auto;
+        margin-bottom: auto;
+    }
+}
+
+@media (width <=780px) {
+
+    .entry-content {
+        flex-direction: column;
+    }
+
+    .pics-right,
+    .pics-left {
+        && {
+            float: none;
+            margin-inline: auto;
+            /* max-width: fit-content; */
+            width: 7rem;
+        }
+    }
+
+    .pics-right img,
+    .pics-left img {
+        && {
+            margin-inline: auto;
+        }
+    }
+}
+
+.entry .border {
+    border: 2px solid var(--font-color);
+}
+
+.entry .caption {
+    margin-top: var(--entry-padding);
+    margin-bottom: 0;
+    text-align: center;
+    font-size: var(--sub-fonts);
 }
