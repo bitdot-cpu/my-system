@@ -2300,39 +2300,3 @@ footer {
 .animation-off {
 	animation: none !important;
 }
-
-@-moz-document url-prefix() {
-
-	main {
-		padding-top: clamp(1rem, 4vw, 30px);
-	}
-
-	h1, h2, h3, h4, p {
-   	margin-block: 1.15rem;
-   }
-
-	  .imgf-title h4 {
-		margin-top: -4px;
-		margin-bottom: 0;
-	}
-
-   .postmeta {
-   	margin-top: .75rem;
-   }
-
-   .lcars-text-bar h2,
-   .lcars-text-bar h3,
-   .lcars-text-bar h4,
-   .lcars-text-bar span {
-      position: absolute;
-      top: -.7vh;
-   }
-
-   .lcars-list li {
-	padding-block: 0.2rem;
-	}
-
-   .lcars-list li::before {
-		top: .56rem;
-	}
-}
