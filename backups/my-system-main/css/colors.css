@@ -1,0 +1,1456 @@
+/* COLOR REFERENCES */
+
+:root {
+    --left-frame-top-color: var(--bluey);
+    --left-frame-color: var(--almond);
+    --corner-color-top: var(--bluey);
+    --corner-color-bottom: var(--red);
+    --panel-1-color: var(--african-violet);
+    --panel-2-color: var(--bluey);
+    --panel-4-color: var(--red);
+    --panel-5-color: var(--orange);
+    --panel-6-color: var(--butterscotch);
+    --panel-7-color: var(--bluey);
+    --panel-top-button-color: var(--african-violet);
+    --bar-1-color: var(--bluey);
+    --bar-2-color: var(--orange);
+    --bar-3-color: var(--african-violet);
+    --bar-4-color: var(--african-violet);
+    --bar-5-color: var(--red);
+    --bar-6-color: var(--red);
+    --bar-7-color: var(--butterscotch);
+    --bar-8-color: var(--red);
+    --bar-9-color: var(--african-violet);
+    --bar-10-color: var(--butterscotch);
+    /*
+    	NOTE: --font-color also sets the following:
+    		1. horizontal line <hr> color
+    		2. lcars-list default bullet color
+    		3. blockquote border color
+    		4. border color of images with the *border* class
+    */
+    --font-color: var(--african-violet);
+    --banner-color: var(--orange);
+    --data-cascade-color: var(--orange);
+    --h1-color: var(--african-violet);
+    --h2-color: var(--african-violet);
+    --h3-color: var(--african-violet);
+    --h4-color: var(--african-violet);
+    --link-color: var(--african-violet);
+    --code-color: var(--african-violet);
+    --nav-1-color: var(--bluey);
+    --nav-2-color: var(--butterscotch);
+    --nav-3-color: var(--orange);
+    --nav-4-color: var(--red);
+    --button-color: var(--african-violet);
+    --button-color-sidebar: var(--red);
+    --lcars-bar-color: var(--butterscotch);
+    --lcars-bar-start-color: var(--subdued-sienna);
+    --lcars-bar-end-color: var(--subdued-sienna);
+    --lcars-bar-text-color: var(--barley);
+}
+
+/* my own additions */
+:root {
+    --black: #000000;
+}
+.font-black {
+    color: var(--black) !important;
+}
+
+.button-black,
+.background-black,
+.bullet-black::before {
+    background-color: var(--black) !important;
+}
+
+/* classic.css copy */
+:root {
+    /* font-size: 1.375rem;
+    color-scheme: dark;
+    --lcars-width: 100%; */
+    /* --lfw: 240px; */
+    --african-violet: #baa4e5;
+    --almond: #d29b7f;
+    --almond-creme: #fcc19f;
+    --barley: #edb378;
+    --bluey: #89f;
+    --brown: #895129;
+    --butterscotch: #ea9c72;
+    --dirty-mauve: #7a506d;
+    --dusty-mauve: #9d698a;
+    --lilac: #8a72a7;
+    --mars: #f20;
+    --orange: #eb943a;
+    --red: #cf4f4f;
+    --subdued-sienna: #c47d69;
+    --true-mauve: #c082a9;
+
+    /* --left-frame-top-color: var(--bluey);
+    --left-frame-color: var(--almond);
+    --left-frame-padding: 0.75rem;
+    --corner-color-top: var(--bluey);
+    --corner-color-bottom: var(--red);
+    --panel-1-height: 160px;
+
+
+    --panel-1-color: var(--african-violet);
+    --panel-2-color: var(--bluey);
+    --panel-4-color: var(--red);
+    --panel-5-color: var(--orange);
+    --panel-6-color: var(--butterscotch);
+    --panel-7-color: var(--bluey);
+    --panel-top-button-color: var(--african-violet);
+    --bar-height: 28px;
+    --bar-1-6-width: 40%;
+    --bar-2-7-width: 4%;
+    --bar-3-8-width: 17%;
+    --bar-5-10-width: 4%;
+    --bar-1-color: var(--bluey);
+    --bar-2-color: var(--orange);
+    --bar-3-color: var(--african-violet);
+    --bar-4-color: var(--african-violet);
+    --bar-5-color: var(--red);
+    --bar-6-color: var(--red);
+    --bar-7-color: var(--butterscotch);
+    --bar-8-color: var(--red);
+    --bar-9-color: var(--african-violet);
+    --bar-10-color: var(--butterscotch);
+    --radius-top: 0 0 0 160px;
+    --radius-bottom: 160px 0 0 0;
+    --radius-content-top: 0 0 0 60px;
+    --radius-content-bottom: 60px 0 0 0;
+    --panel-border: 0.25rem solid black;
+    --bar-border: 0.35rem solid black;
+    --bar-cut-width: 34%;
+    --bar-cut-out-width: 34%;
+    --divider-height: .5rem; */
+
+    /* --font-color: var(--african-violet);
+    --sub-fonts: 0.875rem;
+    --dc-font-size: 0.875rem;
+    --dc-row-height: calc(var(--dc-font-size) + 0.125rem);
+    --banner-color: var(--orange);
+    --data-cascade-color: var(--orange);
+    --light-color: white;
+    --h1-color: var(--african-violet);
+    --h2-color: var(--african-violet);
+    --h3-color: var(--african-violet);
+    --h4-color: var(--african-violet);
+    --link-color: var(--african-violet);
+    --code-color: var(--african-violet);
+    --nav-width: 240px;
+    --nav-1-color: var(--bluey);
+    --nav-2-color: var(--butterscotch);
+    --nav-3-color: var(--orange);
+    --nav-4-color: var(--red);
+    --button-color: var(--african-violet);
+    --button-color-sidebar: var(--red);
+    --lcars-bar-color: var(--butterscotch);
+    --lcars-bar-start-color: var(--subdued-sienna);
+    --lcars-bar-end-color: var(--subdued-sienna);
+    --lcars-bar-text-color: var(--barley); */
+}
+
+.font-african-violet {
+    color: var(--african-violet) !important;
+}
+
+.button-african-violet,
+.background-african-violet,
+.bullet-african-violet::before {
+    background-color: var(--african-violet) !important;
+}
+
+.font-almond {
+    color: var(--almond) !important;
+}
+
+.button-almond,
+.background-almond,
+.bullet-almond::before {
+    background-color: var(--almond) !important;
+}
+
+.font-almond-creme {
+    color: var(--almond-creme) !important;
+}
+
+.button-almond-creme,
+.background-almond-creme,
+.bullet-almond-creme::before {
+    background-color: var(--almond-creme) !important;
+}
+
+.font-bluey {
+    color: var(--bluey) !important;
+}
+
+.button-bluey,
+.background-bluey,
+.bullet-bluey::before {
+    background-color: var(--bluey) !important;
+}
+
+.font-brown {
+    color: var(--brown) !important;
+}
+
+.button-brown,
+.background-brown,
+.bullet-brown::before {
+    background-color: var(--brown) !important;
+}
+
+.font-butterscotch {
+    color: var(--butterscotch) !important;
+}
+
+.button-butterscotch,
+.background-butterscotch,
+.bullet-butterscotch::before {
+    background-color: var(--butterscotch) !important;
+}
+
+.font-dirty-mauve {
+    columns: var(--dirty-mauve) !important;
+}
+
+.button-dirty-mauve,
+.background-dirty-mauve,
+.bullet-dirty-mauve::before {
+    background-color: var(--dirty-mauve) !important;
+}
+
+.font-dusty-mauve {
+    columns: var(--dusty-mauve) !important;
+}
+
+.button-dusty-mauve,
+.background-dusty-mauve,
+.bullet-dusty-mauve::before {
+    background-color: var(--dusty-mauve) !important;
+}
+
+.font-lilac {
+    color: var(--lilac) !important;
+}
+
+.button-lilac,
+.background-lilac,
+.bullet-lilac::before {
+    background-color: var(--lilac) !important;
+}
+
+.font-mars {
+    color: var(--mars) !important;
+}
+
+.button-mars,
+.background-mars,
+.bullet-mars::before {
+    background-color: var(--mars) !important;
+}
+
+.button-mars:hover {
+    background-color: #ff4e33 !important;
+    filter: brightness(1);
+}
+
+.button-mars:active {
+    background-color: #d81d00 !important;
+}
+
+.font-orange {
+    color: var(--orange) !important;
+}
+
+.button-orange,
+.background-orange,
+.bullet-orange::before {
+    background-color: var(--orange) !important;
+}
+
+.font-red {
+    color: var(--red) !important;
+}
+
+.button-red,
+.background-red,
+.bullet-red::before {
+    background-color: var(--red) !important;
+}
+
+.font-sky {
+    color: var(--sky) !important;
+}
+
+.button-sky,
+.background-sky,
+.bullet-sky::before {
+    background-color: var(--sky) !important;
+}
+
+.font-true-mauve {
+    color: var(--true-mauve) !important;
+}
+
+.button-true-mauve,
+.background-true-mauve,
+.bullet-true-mauve::before {
+    background-color: var(--true-mauve) !important;
+}
+
+.font-subdued-sienna {
+    color: var(--subdued-sienna) !important;
+}
+
+.button-subdued-sienna,
+.background-subdued-sienna,
+.bullet-subdued-sienna::before {
+    background-color: var(--subdued-sienna) !important;
+}
+
+.font-barley {
+    color: var(--barley) !important;
+}
+
+.button-barley,
+.background-barley,
+.bullet-barley::before {
+    background-color: var(--barley) !important;
+}
+
+.font-violet-creme {
+    color: var(--violet-creme) !important;
+}
+
+.button-violet-creme,
+.background-violet-creme,
+.bullet-violet-creme::before {
+    background-color: var(--violet-creme) !important;
+}
+
+/* lower-decks-padd.css */
+:root {
+    /* font-size: 1.375rem;
+    color-scheme: dark;
+    --lfw: 240px; */
+
+
+    --alpha-blue: #58e;
+    --arctic-ice: #6cf;
+    --arctic-snow: #9cf;
+    --beta-blue: #79d;
+    --night-cloud: #344470;
+    --night-rain: #455580;
+    --radioactive: #8ef;
+    --starship-white: #f3f3fc;
+    --sunset-red: #f30;
+
+    /*
+    --left-frame-top-color: var(--alpha-blue);
+    --left-frame-color: var(--alpha-blue);
+    --left-frame-padding: .75rem;
+    --corner-color-top: var(--alpha-blue);
+    --corner-color-bottom: var(--alpha-blue);
+    --panel-1-color: var(--night-rain);
+    --panel-4-color: var(--beta-blue);
+    --panel-5-color: var(--night-rain);
+    --panel-7-color: var(--night-cloud);
+    --panel-top-button-color: var(--beta-blue);
+    --bar-height: 28px;
+    --bar-1-6-width: 10%;
+    --bar-2-7-width: 28%;
+    --bar-3-8-width: 7%;
+    --bar-5-10-width: 5%;
+    --bar-1-color: var(--alpha-blue);
+    --bar-2-color: var(--radioactive);
+    --bar-3-color: var(--beta-blue);
+    --bar-4-color: var(--alpha-blue);
+    --bar-5-color: var(--arctic-ice);
+    --bar-6-color: var(--alpha-blue);
+    --bar-7-color: var(--radioactive);
+    --bar-8-color: var(--beta-blue);
+    --bar-9-color: var(--alpha-blue);
+    --bar-10-color: var(--arctic-ice);
+
+    --font-color: var(--beta-blue);
+    --sub-fonts: .875rem;
+    --banner-color: var(--radioactive);
+    --h1-color: var(--arctic-ice);
+    --h2-color: var(--arctic-ice);
+    --h3-color: var(--arctic-ice);
+    --h4-color: var(--arctic-ice);
+    --link-color: var(--beta-blue);
+    --code-color: var(--alpha-blue);
+    --nav-width: 240px;
+    --nav-1-color: var(--alpha-blue);
+    --nav-2-color: var(--beta-blue);
+    --nav-3-color: var(--arctic-ice);
+    --nav-4-color: var(--night-rain);
+    --button-color: var(--alpha-blue);
+    --button-color-sidebar: var(--alpha-blue);
+    --radius-top: 0 0 0 100px;
+    --radius-bottom: 100px 0 0 0;
+    --radius-content-top: 0 0 0 44px;
+    --radius-content-bottom: 44px 0 0 0;
+    --panel-border: .4rem solid #000;
+    --bar-border: .4rem solid #000;
+    --bar-cut-width: 27%;
+    --divider-height: .75rem;
+    --lcars-bar-color: var(--night-rain);
+    --lcars-bar-start-color: var(--beta-blue);
+    --lcars-bar-end-color: var(--beta-blue);
+    --lcars-bar-text-color: var(--beta-blue);
+    */
+}
+
+.font-alpha-blue {
+    color: var(--alpha-blue) !important;
+}
+
+.button-alpha-blue,
+.background-alpha-blue,
+.bullet-alpha-blue::before {
+    background-color: var(--alpha-blue) !important;
+}
+
+.font-arctic-ice {
+    color: var(--arctic-ice) !important;
+}
+
+.button-arctic-ice,
+.background-arctic-ice,
+.bullet-arctic-ice::before {
+    background-color: var(--arctic-ice) !important;
+}
+
+.font-arctic-snow {
+    color: var(--arctic-snow) !important;
+}
+
+.button-arctic-snow,
+.background-snow,
+.bullet-arctic-snow::before {
+    background-color: var(--arctic-snow) !important;
+}
+
+.font-beta-blue {
+    color: var(--beta-blue) !important;
+}
+
+.button-beta-blue,
+.background-beta-blue,
+.bullet-beta-blue::before {
+    background-color: var(--beta-blue) !important;
+}
+
+.font-night-cloud {
+    color: var(--night-cloud) !important;
+}
+
+.button-night-cloud,
+.background-night-cloud,
+.bullet-night-cloud::before {
+    background-color: var(--night-cloud) !important;
+}
+
+.font-night-rain {
+    color: var(--night-rain) !important;
+}
+
+.button-night-rain,
+.background-night-rain,
+.bullet-night-rain::before {
+    background-color: var(--night-rain) !important;
+}
+
+.font-radioactive {
+    color: var(--radioactive) !important;
+}
+
+.button-radioactive,
+.background-radioactive,
+.bullet-radioactive::before {
+    background-color: var(--radioactive) !important;
+}
+
+.font-starship-white {
+    color: var(--starship-white) !important;
+}
+
+.button-starship-white,
+.background-starship-white,
+.bullet-starship-white::before {
+    background-color: var(--starship-white) !important;
+}
+
+.font-sunset-red {
+    color: var(--sunset-red) !important;
+}
+
+.button-sunset-red,
+.background-sunset-red,
+.bullet-sunset-red::before {
+    background-color: var(--sunset-red) !important;
+}
+
+/* lower-decks.css */
+:root {
+    /* font-size: 1.375rem;
+    color-scheme: dark;
+    --lfw: 240px; */
+
+    --butter: #fec;
+    --daybreak: #f91;
+    --harvestgold: #fa4;
+    --honey: #fc9;
+    --october-sunset: #f40;
+    --orange: #f70;
+    --pumpkin-pie: #c50;
+
+    /*
+    --left-frame-top-color: var(--october-sunset);
+    --left-frame-color: var(--orange);
+    --left-frame-padding: .75rem;
+    --corner-color-top: var(--october-sunset);
+    --corner-color-bottom: var(--october-sunset);
+    --panel-1-color: var(--orange);
+    --panel-4-color: var(--orange);
+    --panel-5-color: var(--harvestgold);
+    --panel-6-color: var(--october-sunset);
+    --panel-7-color: var(--harvestgold);
+    --panel-top-button-color: var(--honey);
+    --bar-height: 28px;
+    --bar-1-6-width: 10%;
+    --bar-2-7-width: 12%;
+    --bar-3-8-width: 17%;
+    --bar-5-10-width: 5%;
+    --bar-1-color: var(--october-sunset);
+    --bar-2-color: var(--orange);
+    --bar-3-color: var(--honey);
+    --bar-4-color: var(--harvestgold);
+    --bar-5-color: var(--october-sunset);
+    --bar-6-color: var(--october-sunset);
+    --bar-7-color: var(--orange);
+    --bar-8-color: var(--honey);
+    --bar-9-color: var(--harvestgold);
+    --bar-10-color: var(--october-sunset);
+    --font-color: var(--daybreak);
+    --sub-fonts: .875rem;
+    --banner-color: var(--honey);
+    --data-cascade-color: var(--orange);
+    --light-color: white;
+    --h1-color: var(--honey);
+    --h2-color: var(--honey);
+    --h3-color: var(--honey);
+    --h4-color: var(--honey);
+    --light-color: var(--butter);
+    --link-color: var(--october-sunset);
+    --code-color: var(--october-sunset);
+    --nav-width: 240px;
+    --nav-1-color: var(--honey);
+    --nav-2-color: var(--harvestgold);
+    --nav-3-color: var(--orange);
+    --nav-4-color: var(--october-sunset);
+    --button-color: var(--harvestgold);
+    --button-color-sidebar: var(--october-sunset);
+    --radius-top: 0 0 0 100px;
+    --radius-bottom: 100px 0 0 0;
+    --radius-content-top: 0 0 0 44px;
+    --radius-content-bottom: 44px 0 0 0;
+    --panel-border: .4rem solid black;
+    --bar-border: .4rem solid black;
+    --bar-cut-width: 32%;
+    --bar-cut-out-width: 40%;
+    --bar-cut-out-top-color: var(--october-sunset);
+    --bar-cut-out-bottom-color: var(--october-sunset);
+    --divider-height: .75rem;
+    --lcars-bar-color: var(--october-sunset);
+    --lcars-bar-start-color: var(--harvestgold);
+    --lcars-bar-end-color: var(--harvestgold);
+    --lcars-bar-text-color: var(--harvestgold);
+    */
+}
+
+.font-butter {
+    color: var(--butter) !important;
+}
+
+.button-butter,
+.background-butter,
+.bullet-butter::before {
+    background-color: var(--butter) !important;
+}
+
+.font-daybreak {
+    color: var(--daybreak) !important;
+}
+
+.button-daybreak,
+.background-daybreak,
+.bullet-daybreak::before {
+    background-color: var(--daybreak) !important;
+}
+
+.font-harvestgold {
+    color: var(--harvestgold) !important;
+}
+
+.button-harvestgold,
+.background-harvestgold,
+.bullet-harvestgold::before {
+    background-color: var(--harvestgold) !important;
+}
+
+.font-honey {
+    color: var(--honey) !important;
+}
+
+.button-honey,
+.background-honey,
+.bullet-honey::before {
+    background-color: var(--honey) !important;
+}
+
+.font-october-sunset {
+    color: var(--october-sunset) !important;
+}
+
+.button-october-sunset,
+.background-october-sunset,
+.bullet-october-sunset::before {
+    background-color: var(--october-sunset) !important;
+}
+
+.font-orange {
+    color: var(--orange) !important;
+}
+
+.button-orange,
+.background-orange,
+.bullet-orange::before {
+    background-color: var(--orange) !important;
+}
+
+.font-pumpkin-pie {
+    color: var(--pumpkin-pie) !important;
+}
+
+.button-pumpkin-pie,
+.background-pumpkin-pie,
+.bullet-pumpkin-pie::before {
+    background-color: var(--pumpkin-pie) !important;
+}
+
+/* nemesis-blue.css */
+:root {
+    /* font-size: 1.375rem;
+    color-scheme: dark;
+    --lfw: 240px; */
+    --bronze: #b88b5c;
+    --cardinal: #da2537;
+    --cool: #69f;
+    --copper: #c16c3d;
+    --evening: #26f;
+    --galaxy-gray: #52526a;
+    --ghost: #8bf;
+    --honey: #fc9;
+    --lawn: #9a2;
+    --leather: #8e5a3c;
+    --martian: #9c3;
+    /* 9d6/9c3 (#982 dark olive & #992 light olive or yellow-green) (#9a2 lawn) (#971 flat-dark-grass) */
+    --midnight: #0048f0;
+    --moonbeam: #ebf0ff;
+    --pumpkin: #e63d00;
+    --red-brown: #a52a2a;
+    --red-copper: #c66;
+    --sand: #d29270;
+    --tangerine: #f83;
+    --washed-pumpkin: #f74;
+    --wheat: #d1a16c;
+
+    /*
+    --left-frame-top-color: var(--evening);
+    --left-frame-color: var(--evening);
+    --left-frame-padding: .75rem;
+    --corner-color-top: var(--evening);
+    --corner-color-bottom: var(--evening);
+    --panel-1-color: var(--wheat);
+    --panel-2-color: var(--moonbeam);
+    --panel-22-color: var(--evening);
+    --panel-4-color: var(--evening);
+    --panel-5-color: var(--cool);
+    --panel-6-color: var(--midnight);
+    --panel-7-color: var(--evening);
+    --panel-8-color: var(--moonbeam);
+    --panel-10-color: var(--evening);
+    --panel-top-button-color: var(--tangerine);
+    --bar-height: 28px;
+    --bar-1-6-width: 40%;
+    --bar-2-7-width: 4%;
+    --bar-3-8-width: 17%;
+    --bar-5-10-width: 4%;
+    --bar-1-color: var(--evening);
+    --bar-2-color: var(--honey);
+    --bar-3-color: var(--cool);
+    --bar-4-color: var(--midnight);
+    --bar-5-color: var(--galaxy-gray);
+    --bar-6-color: var(--evening);
+    --bar-7-color: var(--tangerine);
+    --bar-8-color: var(--moonbeam);
+    --bar-9-color: var(--evening);
+    --bar-10-color: var(--galaxy-gray);
+    --radius-top: 0 0 0 160px;
+    --radius-bottom: 160px 0 0 0;
+    --radius-content-top: 0 0 0 60px;
+    --radius-content-bottom: 60px 0 0 0;
+    --panel-border: .25rem solid black;
+    --bar-border: .35rem solid black;
+    --bar-cut-width: 34%;
+    --bar-cut-out-width: 34%;
+    --divider-height: .5rem;
+    --font-color: var(--cool);
+    --sub-fonts: .875rem;
+    --dc-font-size: .875rem;
+    --dc-row-height: calc(var(--dc-font-size) + .125rem);
+    --banner-color: var(--ghost);
+    --data-cascade-color: var(--cool);
+    --light-color: var(--moonbeam);
+    --h1-color: var(--ghost);
+    --h2-color: var(--ghost);
+    --h3-color: var(--ghost);
+    --h4-color: var(--ghost);
+    --link-color: var(--cool);
+    --code-color: var(--martian);
+    --nav-width: 240px;
+    --nav-1-color: var(--red-brown);
+    --nav-2-color: var(--sand);
+    --nav-3-color: var(--leather);
+    --nav-4-color: var(--pumpkin);
+    --button-color: var(--cool);
+    --button-color-sidebar: var(--evening);
+    --lcars-bar-color: var(--evening);
+    --lcars-bar-start-color: var(--midnight);
+    --lcars-bar-end-color: var(--cool);
+    --lcars-bar-text-color: var(--ghost);
+    */
+    /* Image Frame */
+
+    /* --image-border-color: var(--cool);
+    --primary-color: var(--evening);
+    --secondary-color: var(--cool);
+    --accent-color: #adcaff;
+    --spacers: .65rem;
+    --frame-height: 40px;
+    */
+}
+
+.font-cardinal {
+    color: var(--cardinal) !important;
+}
+
+.button-cardinal,
+.background-cardinal,
+.bullet-cardinal::before {
+    background-color: var(--cardinal) !important;
+}
+
+.font-bronze {
+    color: var(--bronze) !important;
+}
+
+.button-bronze,
+.background-bronze,
+.bullet-bronze::before {
+    background-color: var(--bronze) !important;
+}
+
+.font-cool {
+    color: var(--cool) !important;
+}
+
+.button-cool,
+.background-cool,
+.bullet-cool::before {
+    background-color: var(--cool) !important;
+}
+
+.font-copper {
+    color: var(--copper) !important;
+}
+
+.button-copper,
+.background-copper,
+.bullet-copper::before {
+    background-color: var(--copper) !important;
+}
+
+.font-evening {
+    color: var(--evening) !important;
+}
+
+.button-evening,
+.background-evening,
+.bullet-evening::before {
+    background-color: var(--evening) !important;
+}
+
+.font-galaxy-gray {
+    color: var(--galaxy-gray) !important;
+}
+
+.button-galaxy-gray,
+.background-galaxy-gray,
+.bullet-galaxy-gray::before {
+    background-color: var(--galaxy-gray) !important;
+}
+
+.font-ghost {
+    color: var(--ghost) !important;
+}
+
+.button-ghost,
+.background-ghost,
+.bullet-ghost::before {
+    background-color: var(--ghost) !important;
+}
+
+.font-honey {
+    color: var(--honey) !important;
+}
+
+.button-honey,
+.background-honey,
+.bullet-honey::before {
+    background-color: var(--honey) !important;
+}
+
+.font-lawn {
+    color: var(--lawn) !important;
+}
+
+.button-lawn,
+.background-lawn,
+.bullet-lawn::before {
+    background-color: var(--lawn) !important;
+}
+
+.font-leather {
+    color: var(--leather) !important;
+}
+
+.button-leather,
+.background-leather,
+.bullet-leather::before {
+    background-color: var(--leather) !important;
+}
+
+.font-martian {
+    color: var(--martian) !important;
+}
+
+.button-martian,
+.background-martian,
+.bullet-martian::before {
+    background-color: var(--martian) !important;
+}
+
+.font-midnight {
+    color: var(--midnight) !important;
+}
+
+.button-midnight,
+.background-midnight,
+.bullet-midnight::before {
+    background-color: var(--midnight) !important;
+}
+
+.font-moonbeam {
+    color: var(--moonbeam) !important;
+}
+
+.button-moonbeam,
+.background-moonbeam,
+.bullet-moonbeam::before {
+    background-color: var(--moonbeam) !important;
+}
+
+.font-pumpkin {
+    color: var(--pumpkin) !important;
+}
+
+.button-pumpkin,
+.background-pumpkin,
+.bullet-pumpkin::before {
+    background-color: var(--pumpkin) !important;
+}
+
+.font-red-brown {
+    color: var(--red-brown) !important;
+}
+
+.button-red-brown,
+.background-red-brown,
+.bullet-red-brown::before {
+    background-color: var(--red-brown) !important;
+}
+
+.font-red-copper {
+    color: var(--red-copper) !important;
+}
+
+.button-red-copper,
+.background-red-copper,
+.bullet-red-copper::before {
+    background-color: var(--red-copper) !important;
+}
+
+.font-sand {
+    color: var(--sand) !important;
+}
+
+.button-sand,
+.background-sand,
+.bullet-sand::before {
+    background-color: var(--sand) !important;
+}
+
+.font-tangerine {
+    color: var(--tangerine) !important;
+}
+
+.button-tangerine,
+.background-tangerine,
+.bullet-tangerine::before {
+    background-color: var(--tangerine) !important;
+}
+
+.font-washed-pumpkin {
+    color: var(--washed-pumpkin) !important;
+}
+
+.button-washed-pumpkin,
+.background-washed-pumpkin,
+.bullet-washed-pumpkin::before {
+    background-color: var(--washed-pumpkin) !important;
+}
+
+.font-wheat {
+    color: var(--wheat) !important;
+}
+
+.button-wheat,
+.background-wheat,
+.bullet-wheat::before {
+    background-color: var(--wheat) !important;
+}
+
+/* picard.css */
+
+:root {
+    /* color-scheme: dark;
+    font-size: 1.375rem;
+    --sub-fonts: .875rem;
+    --large-text: 1.25rem;
+    --sidebar: 240px;
+    --unipad: 0.75rem;
+    --bar-height: 22px;
+    --bar-1: calc((clamp(20px, 3vw, 50px)) + 4rem);
+    --bar-6: calc((clamp(20px, 3vw, 50px)) + 4rem);
+    --bar-2: 216px;
+    --bar-7: 216px;
+    --bar-3: 7vw;
+    --bar-8: 7vw;
+    --floatbar: 15vw;
+    --floatbar-max-width: 240px;
+    --panel-border: 5px solid #000;
+    --footer-border-height: 16px; */
+
+    --blue: #37a6d1;
+    --bright-blue: #41c4f7;
+    --dark-blue: #1c3c55;
+    --dark-gray: #2f3749;
+    --ghost-gray: #d2d5df;
+    --light-gray: #9ea5ba;
+    --light-orange-red: #ff6753;
+    --medium-dark-blue: #2a7193;
+    --medium-dark-gray: #52596e;
+    --orange-red: #e7442a;
+    --pale-orange-red: #ff977b;
+    --primary-gray: #6d748c;
+    --starlight: #f3f4f7;
+}
+
+.font-primary-gray {
+    color: var(--primary-gray) !important;
+}
+
+.border-primary-gray {
+    border-color: var(--primary-gray) !important;
+}
+
+.button-primary-gray {
+    background-color: var(--primary-gray) !important;
+}
+
+.font-light-gray {
+    color: var(--light-gray) !important;
+}
+
+.border-light-gray {
+    border-color: var(--light-gray) !important;
+}
+
+.bullet-light-gray::before,
+.button-light-gray {
+    background-color: var(--light-gray) !important;
+}
+
+.font-ghost-gray {
+    color: var(--ghost-gray);
+}
+
+.border-ghost-gray {
+    border-color: var(--ghost-gray) !important;
+}
+
+.bullet-ghost-gray::before,
+.button-ghost-gray {
+    background-color: var(--ghost-gray) !important;
+}
+
+.font-starlight {
+    color: var(--starlight) !important;
+}
+
+.border-starlight {
+    border-color: var(--starlight) !important;
+}
+
+.bullet-starlight::before,
+.button-starlight {
+    background-color: var(--starlight) !important;
+}
+
+.font-medium-dark-gray {
+    color: var(--medium-dark-gray) !important;
+}
+
+.border-medium-dark-gray {
+    border-color: var(--medium-dark-gray) !important;
+}
+
+.bullet-medium-dark-gray::before {
+    background-color: var(--medium-dark-gray) !important;
+}
+
+.button-medium-dark-gray {
+    background-color: var(--medium-dark-gray) !important;
+    color: var(--starlight) !important;
+}
+
+.font-dark-gray {
+    color: var(--dark-gray) !important;
+}
+
+.border-dark-gray {
+    border-color: var(--dark-gray) !important;
+}
+
+.bullet-dark-gray::before {
+    background-color: var(--dark-gray) !important;
+}
+
+.button-dark-gray {
+    background-color: var(--dark-gray) !important;
+    color: var(--starlight) !important;
+}
+
+.font-orange-red {
+    color: var(--orange-red) !important;
+}
+
+.bullet-orange-red::before,
+.button-orange-red {
+    background-color: var(--orange-red) !important;
+}
+
+.font-light-orange-red {
+    color: var(--light-orange-red) !important;
+}
+
+.border-light-orange-red {
+    border-color: var(--light-orange-red) !important;
+}
+
+.bullet-light-orange-red::before,
+.button-light-orange-red {
+    background-color: var(--light-orange-red) !important;
+}
+
+.font-pale-orange-red {
+    color: var(--pale-orange-red) !important;
+}
+
+.border-pale-orange-red {
+    border-color: var(--pale-orange-red) !important;
+}
+
+.bullet-pale-orange-red::before,
+.button-pale-orange-red {
+    background-color: var(--pale-orange-red) !important;
+}
+
+.font-blue {
+    color: var(--blue) !important;
+}
+
+.border-blue {
+    border-color: var(--blue) !important;
+}
+
+.bullet-blue::before,
+.button-blue {
+    background-color: var(--blue) !important;
+}
+
+.font-bright-blue {
+    color: var(--bright-blue) !important;
+}
+
+.border-bright-blue {
+    border-color: var(--bright-blue) !important;
+}
+
+.bullet-bright-blue::before,
+.button-bright-blue {
+    background-color: var(--bright-blue) !important;
+}
+
+.font-medium-dark-blue {
+    color: var(--medium-dark-blue) !important;
+}
+
+.border-medium-dark-blue {
+    border-color: var(--medium-dark-blue) !important;
+}
+
+.bullet-medium-dark-blue::before,
+.button-medium-dark-blue {
+    background-color: var(--medium-dark-blue) !important;
+}
+
+.font-dark-blue {
+    color: var(--dark-blue) !important;
+}
+
+.border-dark-blue {
+    border-color: var(--dark-blue) !important;
+}
+
+.bullet-dark-blue::before {
+    background-color: var(--dark-blue) !important;
+}
+
+.button-dark-blue {
+    background-color: var(--dark-blue) !important;
+    color: var(--starlight) !important;
+}
+
+.font-cyan {
+    color: var(--cyan) !important;
+}
+
+.border-cyan {
+    border-color: var(--cyan) !important;
+}
+
+.bullet-cyan::before,
+.button-cyan {
+    background-color: var(--cyan) !important;
+}
+
+.font-green {
+    color: var(--green) !important;
+}
+
+.border-green {
+    border-color: var(--green) !important;
+}
+
+.bullet-green::before,
+.button-green {
+    background-color: var(--green) !important;
+}
+
+.font-black-cherry {
+    color: var(--black-cherry) !important;
+}
+
+.border-black-cherry {
+    border-color: var(--black-cherry) !important;
+}
+
+.bullet-black-cherry::before,
+.button-black-cherry {
+    background-color: var(--black-cherry) !important;
+}
+
+/* voyager.css */
+
+:root {
+    /* font-size: 1.375rem;
+    color-scheme: dark;
+    --sidebar: 240px; */
+    --andorian-blue: #55a7ff;
+    --autumn-leaves: #fb9004;
+    --command-gold: #fb3;
+    --flat-dark-earth: #c96;
+    --frost: #9cf;
+    --frozen-pond: #e6f2ff;
+    --green-apple: #94b300;
+    --luna: #bec2cf;
+    --pewter: #74788b;
+    --pumpkin-seed: #ffe1ca;
+    --red-alert: #f30;
+    --rust: #940;
+    --salmon: #e98181;
+    --science-blue: #28f;
+    --silver: #828cad;
+    --sky: #70b5ff;
+    --smoke: #585a68;
+    /*
+    --left-frame-top-color: var(--silver);
+    --left-frame-color: var(--silver);
+    --left-frame-padding: 0.75rem;
+    --corner-color-top: var(--silver);
+    --corner-color-bottom: var(--silver);
+    --nav-1-color: var(--andorian-blue);
+    --nav-2-color: var(--pewter);
+    --nav-3-color: var(--flat-dark-earth);
+    --nav-4-color: var(--pumpkin-seed);
+    --nav-width: 220px;
+    --panel-1-color: var(--command-gold);
+    --panel-2-color: var(--silver);
+    --panel-3-color: var(--silver);
+    --panel-4-color: var(--pumpkin-seed);
+    --panel-5-color: var(--silver);
+    --panel-6-color: var(--silver);
+    --panel-7-color: var(--silver);
+    --panel-8-color: var(--silver);
+    --panel-10-color: var(--silver);
+    --panel-top-button-color: var(--command-gold);
+    --bar-height: 28px;
+    --bar-1-6-width: clamp(10px, 14%, 80px);
+    --bar-2-7-width: 20%;
+    --bar-3-8-width: 5%;
+    --bar-5-10-width: 5%;
+    --bar-1-color: var(--silver);
+    --bar-2-color: var(--command-gold);
+    --bar-3-color: var(--science-blue);
+    --bar-4-color: var(--silver);
+    --bar-6-color: var(--silver);
+    --bar-7-color: var(--pumpkin-seed);
+    --bar-8-color: var(--science-blue);
+    --bar-9-color: var(--silver);
+    --blockhead-color: var(--frost);
+
+    --font-color: var(--sky);
+    --sub-fonts: .875rem;
+    --banner-color: var(--command-gold);
+    --h1-color: var(--command-gold);
+    --h2-color: var(--command-gold);
+    --h3-color: var(--command-gold);
+    --h4-color: var(--command-gold);
+    --link-color: var(--font-color);
+    --code-color: var(--green-apple);
+    --button-color: var(--silver);
+    --button-color-sidebar: var(--silver);
+    --radius-top: 0 0 0 100px;
+    --radius-bottom: 100px 0 0 0;
+    --radius-content-top: 0 0 0 44px;
+    --radius-content-bottom: 44px 0 0 0;
+    --panel-border: 0.325rem solid black;
+    --bar-border: 0.325rem solid black;
+    --bar-cut-width: 22%;
+    --bar-cut-out-width: 22%;
+    --bar-cut-out-top-color: var(--frost);
+    --bar-cut-out-bottom-color: var(--science-blue);
+    --divider-height: 0.75rem;
+    --lcars-bar-color: var(--silver);
+    --lcars-bar-start-color: var(--science-blue);
+    --lcars-bar-end-color: var(--science-blue);
+    --lcars-bar-text-color: var(--command-gold); */
+}
+
+.font-andorian-blue {
+    color: var(--andorian-blue) !important;
+}
+
+.button-andorian-blue,
+.background-andorian-blue,
+.bullet-andorian-blue::before {
+    background-color: var(--andorian-blue) !important;
+}
+
+.font-autumn-leaves {
+    color: var(--autumn-leaves) !important;
+}
+
+.button-autumn-leaves,
+.background-autumn-leaves,
+.bullet-autumn-leaves::before {
+    background-color: var(--autumn-leaves) !important;
+}
+
+.font-command-gold {
+    color: var(--command-gold) !important;
+}
+
+.button-command-gold,
+.background-command-gold,
+.bullet-command-gold::before {
+    background-color: var(--command-gold) !important;
+}
+
+.font-frost {
+    color: var(--frost) !important;
+}
+
+.button-frost,
+.background-frost,
+.bullet-frost::before {
+    background-color: var(--frost) !important;
+}
+
+.font-flat-dark-earth {
+    color: var(--flat-dark-earth) !important;
+}
+
+.button-flat-dark-earth,
+.background-flat-dark-earth,
+.bullet-flat-dark-earth::before {
+    background-color: var(--flat-dark-earth) !important;
+}
+
+.font-frozen-pond {
+    color: var(--frozen-pond) !important;
+}
+
+.button-frozen-pond,
+.background-frozen-pond,
+.bullet-frozen-pond::before {
+    background-color: var(--frozen-pond) !important;
+}
+
+.font-green-apple {
+    color: var(--green-apple) !important;
+}
+
+.button-green-apple,
+.background-green-apple,
+.bullet-green-apple::before {
+    background-color: var(--green-apple) !important;
+}
+
+.font-luna {
+    color: var(--luna) !important;
+}
+
+.button-luna,
+.background-luna,
+.bullet-luna::before {
+    background-color: var(--luna) !important;
+}
+
+.font-pewter {
+    color: var(--pewter) !important;
+}
+
+.button-pewter,
+.background-pewter,
+.bullet-pewter::before {
+    background-color: var(--pewter) !important;
+}
+
+.font-pumpkin-seed {
+    color: var(--pumpkin-seed) !important;
+}
+
+.button-pumpkin-seed,
+.background-pumpkin-seed,
+.bullet-pumpkin-seed::before {
+    background-color: var(--pumpkin-seed) !important;
+}
+
+.font-red-alert {
+    color: var(--red-alert) !important;
+}
+
+.button-red-alert,
+.background-red-alert,
+.bullet-red-alert::before {
+    background-color: var(--red-alert) !important;
+}
+
+.font-rust {
+    color: var(--rust) !important;
+}
+
+.button-rust,
+.background-rust,
+.bullet-rust::before {
+    background-color: var(--rust) !important;
+}
+
+.font-salmon {
+    color: var(--salmon) !important;
+}
+
+.button-salmon,
+.background-salmon,
+.bullet-salmon::before {
+    background-color: var(--salmon) !important;
+}
+
+.font-science-blue {
+    color: var(--science-blue) !important;
+}
+
+.button-science-blue,
+.background-science-blue,
+.bullet-science-blue::before {
+    background-color: var(--science-blue) !important;
+}
+
+.font-silver {
+    color: var(--silver) !important;
+}
+
+.button-silver,
+.background-silver,
+.bullet-silver::before {
+    background-color: var(--silver) !important;
+}
+
+.font-sky {
+    color: var(--sky) !important;
+}
+
+.button-sky,
+.background-sky,
+.bullet-sky::before {
+    background-color: var(--sky) !important;
+}
+
+.font-smoke {
+    color: var(--smoke) !important;
+}
+
+.button-smoke,
+.background-smoke,
+.bullet-smoke::before {
+    background-color: var(--smoke) !important;
+}
