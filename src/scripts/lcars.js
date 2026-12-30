@@ -2,8 +2,9 @@
 
 document.addEventListener("touchstart", function() {},false);
 let mybutton = document.getElementById("topBtn");
-window.onscroll = function() {scrollFunction()};
+window.onscroll = function() { window.scrollFunction(); };
 function scrollFunction() {
+  if (!mybutton) return;
   if (document.body.scrollTop > 200 || document.documentElement.scrollTop > 200) {
     mybutton.style.display = "block";
   } else {
@@ -16,17 +17,21 @@ function topFunction() {
 }
 function playSoundAndRedirect(audioId, url) {
     var audio = document.getElementById(audioId);
-    audio.play();
+    //Added guardrail
+    if (audio) audio.play();
 
-    audio.onended = function() {
-        window.location.href = url;
-    };
+    if (audio) {
+        audio.onended = function() {
+            if (url) window.location.href = url;
+        };
+    }
 }
 function goToAnchor(anchorId) {
   window.location.hash = anchorId;
 }
 function playSound(audioId = "audio4") {
-    document.getElementById(audioId).play();
+  const audio = document.getElementById(audioId);
+  if (audio) audio.play(); //Added guardrail
 }
 // Accordion drop-down
 var acc = document.getElementsByClassName("accordion");
@@ -48,8 +53,16 @@ for (i = 0; i < acc.length; i++) {
   const allPlaySoundButtons = document.querySelectorAll('.playSoundButton');
   allPlaySoundButtons.forEach(button => {
     button.addEventListener('click', function() {
+      if (!LCARSkeystroke) return;  //Added guardrail
       LCARSkeystroke.pause();
       LCARSkeystroke.currentTime = 0; // Reset to the beginning of the sound
       LCARSkeystroke.play();
     });
   });
+
+// Astro bundles scripts as modules, but legacy inline onclick handlers use globals.
+window.scrollFunction = scrollFunction;
+window.topFunction = topFunction;
+window.playSoundAndRedirect = playSoundAndRedirect;
+window.goToAnchor = goToAnchor;
+window.playSound = playSound;

@@ -77,3 +77,8 @@ document.addEventListener('click', (e) => {
     }
 });
 
+// Astro bundles scripts as modules, but legacy inline onclick handlers use globals.
+window.toggleSideMenu = toggleSideMenu;
+window.openSideMenu = openSideMenu;
+window.closeSideMenu = closeSideMenu;
+
