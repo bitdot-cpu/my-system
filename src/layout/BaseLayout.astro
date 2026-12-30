@@ -1,0 +1,66 @@
+---
+interface Props {
+    title?: string;
+}
+
+const { title = "Classic" } = Astro.props;
+
+import { url } from "../utils/config.js";
+import "../styles/reset.css";
+import "../styles/colors.css";
+import "../styles/classic.css";
+import "../styles/classic-me.css";
+---
+
+<html>
+    <head>
+        <title>{title}</title>
+        <meta
+            name="viewport"
+            content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+        />
+        <meta name="generator" content={Astro.generator} />
+        <meta name="format-detection" content="telephone=no" />
+        <meta name="format-detection" content="date=no" />
+
+        <link
+            rel="shortcut icon"
+            href={url("img/logos/favicon.ico")}
+            type="image/x-icon"
+        />
+    </head>
+    <body>
+        <audio
+            id="audio1"
+            src={url("audio/beeps/beep1.mp3")}
+            preload="auto"
+        ></audio>
+        <audio
+            id="audio2"
+            src={url("audio/beeps/beep2.mp3")}
+            preload="auto"
+        ></audio>
+        <audio
+            id="audio3"
+            src={url("audio/beeps/beep3.mp3")}
+            preload="auto"
+        ></audio>
+        <audio
+            id="audio4"
+            src={url("audio/beeps/beep4.mp3")}
+            preload="auto"
+        ></audio>
+
+        <slot />
+
+        <script>
+            import "../scripts/lcars.js";
+        </script>
+        <script>
+            import "../scripts/elements.js";
+        </script>
+
+        <div class="headtrim"></div>
+        <div class="baseboard"></div>
+    </body>
+</html>
