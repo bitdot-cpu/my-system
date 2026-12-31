@@ -18,6 +18,8 @@ interface TextData {
 
 interface Props {
     pageTitle?: string;
+    sideMenuTopSweep?: Partial<ElementData>;
+    sideMenuBottomSweep?: Partial<ElementData>;
     panel1?: Partial<ElementData>;
     panel2?: Partial<ElementData>;
     panel3?: Partial<ElementData>;
@@ -53,6 +55,19 @@ const compose = <T extends object>(
     ...defaults,
     ...overrides,
 });
+
+const defaultSideMenuTopSweep: ElementData = {
+    name: "001",
+    code: "",
+    sound: "audio2",
+    link:"",
+}
+const defaultSideMenuBottomSweep: ElementData = {
+    name: "002",
+    code: "",
+    sound: "audio2",
+    link:"",
+}
 
 const defaultPanel1: ElementData = {
     name: "Hide",
@@ -160,6 +175,8 @@ const defaultFooterAttributionLink: TextData = {
 
 const {
     pageTitle: pageTitleOverrides,
+    sideMenuTopSweep: sideMenuTopSweepOverrides,
+    sideMenuBottomSweep: sideMenuBottomSweepOverrides,
     panel1: panel1Overrides,
     panel2: panel2Overrides,
     panel3: panel3Overrides,
@@ -190,8 +207,10 @@ const {
 
 const pageTitle = compose(
     defaultPageTitle,
-    pageTitleOverrides ? { text: pageTitleOverrides } : {},
+    pageTitleOverrides ? { text: pageTitleOverrides } : {}, // Isn't this unnecessary??
 );
+const sideMenuTopSweep = compose(defaultSideMenuTopSweep, sideMenuTopSweepOverrides);
+const sideMenuBottomSweep = compose(defaultSideMenuBottomSweep, sideMenuBottomSweepOverrides);
 const panel1 = compose(defaultPanel1, panel1Overrides);
 const panel2 = compose(defaultPanel2, panel2Overrides);
 const panel3 = compose(defaultPanel3, panel3Overrides);
@@ -248,11 +267,11 @@ const footerAttributionLink = compose(
                 <div class="left-frame">
                     <div>
                         <button
-                            onclick={`playSoundAndRedirect('${panel3.sound}', '${panel3.link}')`}
+                            onclick={`playSoundAndRedirect('${sideMenuTopSweep.sound}', '${sideMenuTopSweep.link}')`}
                             class="panel-3 mod-tiny"
                         >
-                            {panel3.name}
-                            <span class="hop">-{panel3.code}</span>
+                            {sideMenuTopSweep.name}
+                            {sideMenuTopSweep.code ? <span class="hop">-{sideMenuTopSweep.code}</span> : null}
                         </button>
                     </div>
                 </div>
@@ -276,11 +295,11 @@ const footerAttributionLink = compose(
             >
                 <div class="left-frame-top">
                     <button
-                        onclick={`playSoundAndRedirect('${panel2.sound}', '${panel2.link}')`}
+                        onclick={`playSoundAndRedirect('${sideMenuBottomSweep.sound}', '${sideMenuBottomSweep.link}')`}
                         class="panel-2 mod-tiny"
                     >
-                        {panel2.name}
-                        <span class="hop">-{panel2.code}</span>
+                        {sideMenuBottomSweep.name}
+                        {sideMenuBottomSweep.code ? <span class="hop">-{sideMenuBottomSweep.code}</span> : null}
                     </button>
                 </div>
                 <div class="right-frame-top">
@@ -312,7 +331,7 @@ const footerAttributionLink = compose(
                         id={panel2.id}
                     >
                         {panel2.name}
-                        <span class="hop">-{panel2.code}</span>
+                        {panel2.code ? <span class="hop">-{panel2.code}</span> : null}
                     </button>
                 </div>
                 <div class="right-frame-top">
@@ -629,7 +648,7 @@ const footerAttributionLink = compose(
                         onclick={`topFunction(); playSound('${topButton.sound}')`}
                         id="topBtn"
                     >
-                        <span class="hop">{topButton.code}</span>{" "}
+                        {topButton.code ? <span class="hop">{topButton.code}</span> : null}
                         {topButton.name}
                     </button>
                     <div>
@@ -638,28 +657,28 @@ const footerAttributionLink = compose(
                             class="panel-3"
                         >
                             {panel3.name}
-                            <span class="hop">-{panel3.code}</span>
+                            {panel3.code ? <span class="hop">-{panel3.code}</span> : null}
                         </button>
                         <button
                             onclick={`playSoundAndRedirect('${panel4.sound}', '${panel4.link}')`}
                             class="panel-4"
                         >
                             {panel4.name}
-                            <span class="hop">-{panel4.code}</span>
+                            {panel4.code ? <span class="hop">-{panel4.code}</span> : null}
                         </button>
                         <button
                             onclick={`playSoundAndRedirect('${panel5.sound}', '${panel5.link}')`}
                             class="panel-5"
                         >
                             {panel5.name}
-                            <span class="hop">-{panel5.code}</span>
+                            {panel5.code ? <span class="hop">-{panel5.code}</span> : null}
                         </button>
                         <button
                             onclick={`playSoundAndRedirect('${panel6.sound}', '${panel6.link}')`}
                             class="panel-6"
                         >
                             {panel6.name}
-                            <span class="hop">-{panel6.code}</span>
+                            {panel6.code ? <span class="hop">-{panel6.code}</span> : null}
                         </button>
                         <div class="panel-spacer"></div>
                     </div>
@@ -669,7 +688,7 @@ const footerAttributionLink = compose(
                             class="panel-7"
                         >
                             {panel7.name}
-                            <span class="hop">-{panel7.code}</span>
+                            {panel7.code ? <span class="hop">-{panel7.code}</span> : null}
                         </button>
                     </div>
                 </div>
@@ -701,6 +720,10 @@ const footerAttributionLink = compose(
                         >
                             {introTextSecondary.text}
                         </p>
+
+                        <h2>SLOTTED CONTENT</h2>
+                        <slot />
+                        <hr />
 
                         <div class="entry">
                             <div class="lcars-text-bar justify-space-between">

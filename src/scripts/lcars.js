@@ -1,4 +1,6 @@
 // Modified 2026 Jun 20
+import { url } from "../utils/config.js";
+
 
 document.addEventListener("touchstart", function() {},false);
 let mybutton = document.getElementById("topBtn");
@@ -15,14 +17,14 @@ function topFunction() {
   document.body.scrollTop = 0;
   document.documentElement.scrollTop = 0;
 }
-function playSoundAndRedirect(audioId, url) {
+function playSoundAndRedirect(audioId, link) {
     var audio = document.getElementById(audioId);
     //Added guardrail
     if (audio) audio.play();
 
     if (audio) {
         audio.onended = function() {
-            if (url) window.location.href = url;
+            if (link) window.location.href = url(link);
         };
     }
 }
