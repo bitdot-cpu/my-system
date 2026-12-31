@@ -1,35 +1,24 @@
+---
+import { url } from '../utils/config.js';
+---
+
 <div class="flatside-button-wrapper">
     <a
-        href="#"
-        onclick="playSoundAndRedirect('audio2', './layouted')"
-        class="button-lilac"
-    >
-        Link to Layouted
-    </a>
-
-    <a
-        href="#"
+        href={url('/')}
         onclick="playSoundAndRedirect('audio2', '')"
         class="button-lilac"
     >
         Home
     </a>
     <a
-        href="#"
+        href={url('/alters')}
         onclick="playSoundAndRedirect('audio2', '')"
         class="button-barley"
     >
-        Area
-    </a>
-    <a
-        href="#"
-        onclick="playSoundAndRedirect('audio2', '')"
-        class="button-true-mauve"
-    >
-        Holodeck
+        Alters
     </a>
 
-    <div class="flatside-button-wrapper">
+    <!-- <div class="flatside-button-wrapper">
         <a
             href="#"
             onclick="playSoundAndRedirect('audio2', '')"
@@ -69,5 +58,5 @@
                 </a>
             </div>
         </div>
-    </div>
+    </div> -->
 </div>
