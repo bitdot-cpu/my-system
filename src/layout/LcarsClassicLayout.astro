@@ -10,25 +10,232 @@ interface ElementData {
     id?: string;
 }
 
-interface Props {
-    panel2?: Partial<ElementData>;
+interface TextData {
+    text: string;
+    id?: string;
+    className?: string;
 }
 
+interface Props {
+    pageTitle?: string;
+    panel1?: Partial<ElementData>;
+    panel2?: Partial<ElementData>;
+    panel3?: Partial<ElementData>;
+    panel4?: Partial<ElementData>;
+    panel5?: Partial<ElementData>;
+    panel6?: Partial<ElementData>;
+    panel7?: Partial<ElementData>;
+    nav1?: Partial<ElementData>;
+    nav2?: Partial<ElementData>;
+    nav3?: Partial<ElementData>;
+    nav4?: Partial<ElementData>;
+    topButton?: Partial<ElementData>;
+    banner?: Partial<TextData>;
+    title?: Partial<TextData>;
+    subtitle?: Partial<TextData>;
+    version?: Partial<TextData>;
+    introText?: Partial<TextData>;
+    introTextSecondary?: Partial<TextData>;
+    entryTitle?: Partial<TextData>;
+    entrySubtitle?: Partial<TextData>;
+    entryText?: Partial<TextData>;
+    entryTextSecondary?: Partial<TextData>;
+    entryCaption?: Partial<TextData>;
+    footerCopyright?: Partial<TextData>;
+    footerAttributionText?: Partial<TextData>;
+    footerAttributionLink?: Partial<TextData>;
+}
+
+const compose = <T extends object>(
+    defaults: T,
+    overrides: Partial<T> = {},
+): T => ({
+    ...defaults,
+    ...overrides,
+});
+
+const defaultPanel1: ElementData = {
+    name: "Hide",
+    code: "Menu",
+    sound: "audio1",
+    id: "side-menu-toggler",
+};
 const defaultPanel2: ElementData = {
     name: "02",
+    code: "262000",
+    sound: "audio2",
+    link: "",
+};
+const defaultPanel3: ElementData = {
+    name: "03",
     code: "111968",
-    // sound: "audio2", // note: keep sounds in defaultPanels commented out
+    sound: "audio2",
+    link: "",
+};
+const defaultPanel4: ElementData = {
+    name: "04",
+    code: "041969",
+    sound: "audio2",
+    link: "",
+};
+const defaultPanel5: ElementData = {
+    name: "05",
+    code: "1701D",
+    sound: "audio2",
+    link: "",
+};
+const defaultPanel6: ElementData = {
+    name: "06",
+    code: "071984",
+    sound: "audio2",
+    link: "",
+};
+const defaultPanel7: ElementData = {
+    name: "07",
+    code: "081940",
+    sound: "audio2",
+    link: "",
 };
 
-// Takes the value overrides and merges with defaultPanel
+const defaultNav1: ElementData = {
+    name: "01",
+    code: "57585",
+    sound: "audio2",
+    link: "",
+};
+const defaultNav2: ElementData = {
+    name: "02",
+    code: "394",
+    sound: "audio2",
+    link: "",
+};
+const defaultNav3: ElementData = {
+    name: "03",
+    code: "2187",
+    sound: "audio2",
+    link: "",
+};
+const defaultNav4: ElementData = {
+    name: "04",
+    code: "47219",
+    sound: "audio2",
+    link: "",
+};
+const defaultTopButton: ElementData = {
+    name: "top",
+    code: "screen",
+    sound: "audio4",
+    link: "",
+};
+
+const defaultPageTitle: TextData = { text: "Classic" };
+const defaultBanner: TextData = { text: "LCARS \u2022 47988" };
+const defaultTitle: TextData = { text: "Hello" };
+const defaultSubtitle: TextData = {
+    text: "Welcome to LCARS \u2022 Classic Theme",
+};
+const defaultVersion: TextData = {
+    text: "Version 26",
+    className: "font-orange",
+};
+const defaultIntroText: TextData = {
+    text: "Replace this content with your own.",
+};
+const defaultIntroTextSecondary: TextData = { text: "Live long and prosper." };
+const defaultEntryTitle: TextData = { text: "Carcass" };
+const defaultEntrySubtitle: TextData = { text: "it/its" };
+const defaultEntryText: TextData = { text: "love" };
+const defaultEntryTextSecondary: TextData = { text: "yourself" };
+const defaultEntryCaption: TextData = { text: "Data" };
+const defaultFooterCopyright: TextData = {
+    text: "Content © 2026 *replace this text with your name, or website name, or URL.*",
+};
+const defaultFooterAttributionText: TextData = {
+    text: "LCARS Inspired Website Template by",
+};
+const defaultFooterAttributionLink: TextData = {
+    text: "www.TheLCARS.com",
+    id: "https://www.thelcars.com",
+};
+
 const {
-    // SYNTAX: Renaming while destructuring (panelN -> panelNOverrides), giving a default empty obj for safety
-    panel2: panel2Overrides = {}
- } = Astro.props;
-const panel2: ElementData = {...defaultPanel2, ...panel2Overrides};
+    pageTitle: pageTitleOverrides,
+    panel1: panel1Overrides,
+    panel2: panel2Overrides,
+    panel3: panel3Overrides,
+    panel4: panel4Overrides,
+    panel5: panel5Overrides,
+    panel6: panel6Overrides,
+    panel7: panel7Overrides,
+    nav1: nav1Overrides,
+    nav2: nav2Overrides,
+    nav3: nav3Overrides,
+    nav4: nav4Overrides,
+    topButton: topButtonOverrides,
+    banner: bannerOverrides,
+    title: titleOverrides,
+    subtitle: subtitleOverrides,
+    version: versionOverrides,
+    introText: introTextOverrides,
+    introTextSecondary: introTextSecondaryOverrides,
+    entryTitle: entryTitleOverrides,
+    entrySubtitle: entrySubtitleOverrides,
+    entryText: entryTextOverrides,
+    entryTextSecondary: entryTextSecondaryOverrides,
+    entryCaption: entryCaptionOverrides,
+    footerCopyright: footerCopyrightOverrides,
+    footerAttributionText: footerAttributionTextOverrides,
+    footerAttributionLink: footerAttributionLinkOverrides,
+} = Astro.props;
+
+const pageTitle = compose(
+    defaultPageTitle,
+    pageTitleOverrides ? { text: pageTitleOverrides } : {},
+);
+const panel1 = compose(defaultPanel1, panel1Overrides);
+const panel2 = compose(defaultPanel2, panel2Overrides);
+const panel3 = compose(defaultPanel3, panel3Overrides);
+const panel4 = compose(defaultPanel4, panel4Overrides);
+const panel5 = compose(defaultPanel5, panel5Overrides);
+const panel6 = compose(defaultPanel6, panel6Overrides);
+const panel7 = compose(defaultPanel7, panel7Overrides);
+const nav1 = compose(defaultNav1, nav1Overrides);
+const nav2 = compose(defaultNav2, nav2Overrides);
+const nav3 = compose(defaultNav3, nav3Overrides);
+const nav4 = compose(defaultNav4, nav4Overrides);
+const topButton = compose(defaultTopButton, topButtonOverrides);
+const banner = compose(defaultBanner, bannerOverrides);
+const title = compose(defaultTitle, titleOverrides);
+const subtitle = compose(defaultSubtitle, subtitleOverrides);
+const version = compose(defaultVersion, versionOverrides);
+const introText = compose(defaultIntroText, introTextOverrides);
+const introTextSecondary = compose(
+    defaultIntroTextSecondary,
+    introTextSecondaryOverrides,
+);
+const entryTitle = compose(defaultEntryTitle, entryTitleOverrides);
+const entrySubtitle = compose(defaultEntrySubtitle, entrySubtitleOverrides);
+const entryText = compose(defaultEntryText, entryTextOverrides);
+const entryTextSecondary = compose(
+    defaultEntryTextSecondary,
+    entryTextSecondaryOverrides,
+);
+const entryCaption = compose(defaultEntryCaption, entryCaptionOverrides);
+const footerCopyright = compose(
+    defaultFooterCopyright,
+    footerCopyrightOverrides,
+);
+const footerAttributionText = compose(
+    defaultFooterAttributionText,
+    footerAttributionTextOverrides,
+);
+const footerAttributionLink = compose(
+    defaultFooterAttributionLink,
+    footerAttributionLinkOverrides,
+);
 ---
 
-<BaseLayout>
+<BaseLayout title={pageTitle.text}>
     <div class="flexbox">
         <section
             class="wrap-standard is-collapsed no-animations"
@@ -41,10 +248,11 @@ const panel2: ElementData = {...defaultPanel2, ...panel2Overrides};
                 <div class="left-frame">
                     <div>
                         <button
-                            onclick="playSoundAndRedirect('audio2', '')"
+                            onclick={`playSoundAndRedirect('${panel3.sound}', '${panel3.link}')`}
                             class="panel-3 mod-tiny"
                         >
-                            03<span class="hop">-111968</span>
+                            {panel3.name}
+                            <span class="hop">-{panel3.code}</span>
                         </button>
                     </div>
                 </div>
@@ -68,10 +276,11 @@ const panel2: ElementData = {...defaultPanel2, ...panel2Overrides};
             >
                 <div class="left-frame-top">
                     <button
-                        onclick="playSoundAndRedirect('audio2', '')"
+                        onclick={`playSoundAndRedirect('${panel2.sound}', '${panel2.link}')`}
                         class="panel-2 mod-tiny"
                     >
-                        02<span class="hop">-262000</span>
+                        {panel2.name}
+                        <span class="hop">-{panel2.code}</span>
                     </button>
                 </div>
                 <div class="right-frame-top">
@@ -88,14 +297,14 @@ const panel2: ElementData = {...defaultPanel2, ...panel2Overrides};
             <div class="wrap">
                 <div class="left-frame-top">
                     <button
-                        onclick="playSound('audio1');toggleSideMenu();"
+                        onclick={`playSound('${panel1.sound}');toggleSideMenu();`}
                         class="panel-1 animation-on"
-                        id="side-menu-toggler"
+                        id={panel1.id}
                     >
                         <span class="hop" aria-hidden="true">
-                            Hide
+                            {panel1.name}
                         </span>
-                        &nbsp;Menu
+                        &nbsp;{panel1.code}
                     </button>
                     <button
                         onclick={`playSoundAndRedirect('${panel2.sound}', '${panel2.link}')`}
@@ -107,7 +316,9 @@ const panel2: ElementData = {...defaultPanel2, ...panel2Overrides};
                     </button>
                 </div>
                 <div class="right-frame-top">
-                    <div class="banner">LCARS &#149; 47988</div>
+                    <div class="banner" id={banner.id}>
+                        {banner.text}
+                    </div>
                     <div class="data-cascade-button-group">
                         <div class="data-cascade-wrapper" id="default">
                             <div class="data-column">
@@ -378,28 +589,28 @@ const panel2: ElementData = {...defaultPanel2, ...panel2Overrides};
                         <!-- /data-cascade-wrapper -->
                         <nav>
                             <button
-                                onclick="playSoundAndRedirect('audio2', '')"
+                                onclick={`playSoundAndRedirect('${nav1.sound}', '${nav1.link}')`}
                                 class="nav-1 animation-on"
                             >
-                                01-57585
+                                {nav1.name}-{nav1.code}
                             </button>
                             <button
-                                onclick="playSoundAndRedirect('audio2', '')"
+                                onclick={`playSoundAndRedirect('${nav2.sound}', '${nav2.link}')`}
                                 class="nav-2 animation-on"
                             >
-                                02-394
+                                {nav2.name}-{nav2.code}
                             </button>
                             <button
-                                onclick="playSoundAndRedirect('audio2', '')"
+                                onclick={`playSoundAndRedirect('${nav3.sound}', '${nav3.link}')`}
                                 class="nav-3"
                             >
-                                03-2187
+                                {nav3.name}-{nav3.code}
                             </button>
                             <button
-                                onclick="playSoundAndRedirect('audio2', '')"
+                                onclick={`playSoundAndRedirect('${nav4.sound}', '${nav4.link}')`}
                                 class="nav-4 animation-on"
                             >
-                                04-47219
+                                {nav4.name}-{nav4.code}
                             </button>
                         </nav>
                     </div>
@@ -414,42 +625,51 @@ const panel2: ElementData = {...defaultPanel2, ...panel2Overrides};
             </div>
             <div class="wrap gap" id="gap">
                 <div class="left-frame">
-                    <button onclick="topFunction(); playSound()" id="topBtn">
-                        <span class="hop">screen</span> top
+                    <button
+                        onclick={`topFunction(); playSound('${topButton.sound}')`}
+                        id="topBtn"
+                    >
+                        <span class="hop">{topButton.code}</span>{" "}
+                        {topButton.name}
                     </button>
                     <div>
                         <button
-                            onclick="playSoundAndRedirect('audio2', '')"
+                            onclick={`playSoundAndRedirect('${panel3.sound}', '${panel3.link}')`}
                             class="panel-3"
                         >
-                            03<span class="hop">-111968</span>
+                            {panel3.name}
+                            <span class="hop">-{panel3.code}</span>
                         </button>
                         <button
-                            onclick="playSoundAndRedirect('audio2', '')"
+                            onclick={`playSoundAndRedirect('${panel4.sound}', '${panel4.link}')`}
                             class="panel-4"
                         >
-                            04<span class="hop">-041969</span>
+                            {panel4.name}
+                            <span class="hop">-{panel4.code}</span>
                         </button>
                         <button
-                            onclick="playSoundAndRedirect('audio2', '')"
+                            onclick={`playSoundAndRedirect('${panel5.sound}', '${panel5.link}')`}
                             class="panel-5"
                         >
-                            05<span class="hop">-1701D</span>
+                            {panel5.name}
+                            <span class="hop">-{panel5.code}</span>
                         </button>
                         <button
-                            onclick="playSoundAndRedirect('audio2', '')"
+                            onclick={`playSoundAndRedirect('${panel6.sound}', '${panel6.link}')`}
                             class="panel-6"
                         >
-                            06<span class="hop">-071984</span>
+                            {panel6.name}
+                            <span class="hop">-{panel6.code}</span>
                         </button>
                         <div class="panel-spacer"></div>
                     </div>
                     <div>
                         <button
-                            onclick="playSoundAndRedirect('audio2', '')"
+                            onclick={`playSoundAndRedirect('${panel7.sound}', '${panel7.link}')`}
                             class="panel-7"
                         >
-                            07<span class="hop">-081940</span>
+                            {panel7.name}
+                            <span class="hop">-{panel7.code}</span>
                         </button>
                     </div>
                 </div>
@@ -463,16 +683,39 @@ const panel2: ElementData = {...defaultPanel2, ...panel2Overrides};
                     </div>
                     <main>
                         <!-- Start your content here. -->
-                        <h1>Hello</h1>
-                        <h2>Welcome to LCARS &#149; Classic Theme</h2>
-                        <h3 class="font-orange">Version 26</h3>
-                        <p>Replace this content with your own.</p>
-                        <p>Live long and prosper.</p>
+                        <h1 id={title.id} class={title.className}>
+                            {title.text}
+                        </h1>
+                        <h2 id={subtitle.id} class={subtitle.className}>
+                            {subtitle.text}
+                        </h2>
+                        <h3 id={version.id} class={version.className}>
+                            {version.text}
+                        </h3>
+                        <p id={introText.id} class={introText.className}>
+                            {introText.text}
+                        </p>
+                        <p
+                            id={introTextSecondary.id}
+                            class={introTextSecondary.className}
+                        >
+                            {introTextSecondary.text}
+                        </p>
 
                         <div class="entry">
                             <div class="lcars-text-bar justify-space-between">
-                                <span>Carcass</span>
-                                <span>it/its</span>
+                                <span
+                                    id={entryTitle.id}
+                                    class={entryTitle.className}
+                                >
+                                    {entryTitle.text}
+                                </span>
+                                <span
+                                    id={entrySubtitle.id}
+                                    class={entrySubtitle.className}
+                                >
+                                    {entrySubtitle.text}
+                                </span>
                             </div>
 
                             <div class="entry-content">
@@ -481,12 +724,24 @@ const panel2: ElementData = {...defaultPanel2, ...panel2Overrides};
                                         class="border"
                                         src={url("img/logos/sfcmd.png")}
                                     />
-                                    <p class="caption">Data</p>
+                                    <p class="caption" id={entryCaption.id}>
+                                        {entryCaption.text}
+                                    </p>
                                 </div>
 
                                 <div class="entry-text">
-                                    <p>love</p>
-                                    <p>yourself</p>
+                                    <p
+                                        id={entryText.id}
+                                        class={entryText.className}
+                                    >
+                                        {entryText.text}
+                                    </p>
+                                    <p
+                                        id={entryTextSecondary.id}
+                                        class={entryTextSecondary.className}
+                                    >
+                                        {entryTextSecondary.text}
+                                    </p>
                                 </div>
                             </div>
                             <hr class="lcars-bar" />
@@ -496,11 +751,24 @@ const panel2: ElementData = {...defaultPanel2, ...panel2Overrides};
                     </main>
                     <footer>
                         <!-- Your copyright information is only a suggestion and you can choose to delete it. -->
-                        Content &copy; 2026 *replace this text with your name,
-                        or website name, or URL.* <br />
+                        <span
+                            id={footerCopyright.id}
+                            class={footerCopyright.className}
+                        >
+                            {footerCopyright.text}
+                        </span>
+                        <br />
                         <!-- The following attribution must not be removed: -->
-                        LCARS Inspired Website Template by{" "}
-                        <a href="https://www.thelcars.com">www.TheLCARS.com</a>.
+                        <span
+                            id={footerAttributionText.id}
+                            class={footerAttributionText.className}
+                        >
+                            {footerAttributionText.text}
+                        </span>{" "}
+                        <a href={footerAttributionLink.id}>
+                            {footerAttributionLink.text}
+                        </a>
+                        .
                     </footer>
                 </div>
             </div>
