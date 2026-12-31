@@ -1,6 +1,6 @@
 ---
 import BaseLayout from "./BaseLayout.astro";
-import { url } from "../utils/config.js";
+import SideMenuLinks from "./SideMenuLinks.astro";
 
 interface ElementData {
     name: string;
@@ -33,19 +33,7 @@ interface Props {
     nav4?: Partial<ElementData>;
     topButton?: Partial<ElementData>;
     banner?: Partial<TextData>;
-    title?: Partial<TextData>;
-    subtitle?: Partial<TextData>;
-    version?: Partial<TextData>;
-    introText?: Partial<TextData>;
-    introTextSecondary?: Partial<TextData>;
-    entryTitle?: Partial<TextData>;
-    entrySubtitle?: Partial<TextData>;
-    entryText?: Partial<TextData>;
-    entryTextSecondary?: Partial<TextData>;
-    entryCaption?: Partial<TextData>;
-    footerCopyright?: Partial<TextData>;
-    footerAttributionText?: Partial<TextData>;
-    footerAttributionLink?: Partial<TextData>;
+    footerText?: Partial<TextData>;
 }
 
 const compose = <T extends object>(
@@ -60,14 +48,14 @@ const defaultSideMenuTopSweep: ElementData = {
     name: "001",
     code: "",
     sound: "audio2",
-    link:"",
-}
+    link: "",
+};
 const defaultSideMenuBottomSweep: ElementData = {
     name: "002",
     code: "",
     sound: "audio2",
-    link:"",
-}
+    link: "",
+};
 
 const defaultPanel1: ElementData = {
     name: "Hide",
@@ -144,33 +132,9 @@ const defaultTopButton: ElementData = {
 };
 
 const defaultPageTitle: TextData = { text: "Classic" };
-const defaultBanner: TextData = { text: "LCARS \u2022 47988" };
-const defaultTitle: TextData = { text: "Hello" };
-const defaultSubtitle: TextData = {
-    text: "Welcome to LCARS \u2022 Classic Theme",
-};
-const defaultVersion: TextData = {
-    text: "Version 26",
-    className: "font-orange",
-};
-const defaultIntroText: TextData = {
-    text: "Replace this content with your own.",
-};
-const defaultIntroTextSecondary: TextData = { text: "Live long and prosper." };
-const defaultEntryTitle: TextData = { text: "Carcass" };
-const defaultEntrySubtitle: TextData = { text: "it/its" };
-const defaultEntryText: TextData = { text: "love" };
-const defaultEntryTextSecondary: TextData = { text: "yourself" };
-const defaultEntryCaption: TextData = { text: "Data" };
-const defaultFooterCopyright: TextData = {
-    text: "Content © 2026 *replace this text with your name, or website name, or URL.*",
-};
-const defaultFooterAttributionText: TextData = {
-    text: "LCARS Inspired Website Template by",
-};
-const defaultFooterAttributionLink: TextData = {
-    text: "www.TheLCARS.com",
-    id: "https://www.thelcars.com",
+const defaultBanner: TextData = { text: "LCARS • 47988" };
+const defaultFooterText: TextData = {
+    text: "",
 };
 
 const {
@@ -190,27 +154,21 @@ const {
     nav4: nav4Overrides,
     topButton: topButtonOverrides,
     banner: bannerOverrides,
-    title: titleOverrides,
-    subtitle: subtitleOverrides,
-    version: versionOverrides,
-    introText: introTextOverrides,
-    introTextSecondary: introTextSecondaryOverrides,
-    entryTitle: entryTitleOverrides,
-    entrySubtitle: entrySubtitleOverrides,
-    entryText: entryTextOverrides,
-    entryTextSecondary: entryTextSecondaryOverrides,
-    entryCaption: entryCaptionOverrides,
-    footerCopyright: footerCopyrightOverrides,
-    footerAttributionText: footerAttributionTextOverrides,
-    footerAttributionLink: footerAttributionLinkOverrides,
+    footerText: footerTextOverrides,
 } = Astro.props;
 
 const pageTitle = compose(
     defaultPageTitle,
     pageTitleOverrides ? { text: pageTitleOverrides } : {}, // Isn't this unnecessary??
 );
-const sideMenuTopSweep = compose(defaultSideMenuTopSweep, sideMenuTopSweepOverrides);
-const sideMenuBottomSweep = compose(defaultSideMenuBottomSweep, sideMenuBottomSweepOverrides);
+const sideMenuTopSweep = compose(
+    defaultSideMenuTopSweep,
+    sideMenuTopSweepOverrides,
+);
+const sideMenuBottomSweep = compose(
+    defaultSideMenuBottomSweep,
+    sideMenuBottomSweepOverrides,
+);
 const panel1 = compose(defaultPanel1, panel1Overrides);
 const panel2 = compose(defaultPanel2, panel2Overrides);
 const panel3 = compose(defaultPanel3, panel3Overrides);
@@ -224,33 +182,9 @@ const nav3 = compose(defaultNav3, nav3Overrides);
 const nav4 = compose(defaultNav4, nav4Overrides);
 const topButton = compose(defaultTopButton, topButtonOverrides);
 const banner = compose(defaultBanner, bannerOverrides);
-const title = compose(defaultTitle, titleOverrides);
-const subtitle = compose(defaultSubtitle, subtitleOverrides);
-const version = compose(defaultVersion, versionOverrides);
-const introText = compose(defaultIntroText, introTextOverrides);
-const introTextSecondary = compose(
-    defaultIntroTextSecondary,
-    introTextSecondaryOverrides,
-);
-const entryTitle = compose(defaultEntryTitle, entryTitleOverrides);
-const entrySubtitle = compose(defaultEntrySubtitle, entrySubtitleOverrides);
-const entryText = compose(defaultEntryText, entryTextOverrides);
-const entryTextSecondary = compose(
-    defaultEntryTextSecondary,
-    entryTextSecondaryOverrides,
-);
-const entryCaption = compose(defaultEntryCaption, entryCaptionOverrides);
-const footerCopyright = compose(
-    defaultFooterCopyright,
-    footerCopyrightOverrides,
-);
-const footerAttributionText = compose(
-    defaultFooterAttributionText,
-    footerAttributionTextOverrides,
-);
-const footerAttributionLink = compose(
-    defaultFooterAttributionLink,
-    footerAttributionLinkOverrides,
+const footerText = compose(
+    defaultFooterText,
+    footerTextOverrides,
 );
 ---
 
@@ -271,7 +205,11 @@ const footerAttributionLink = compose(
                             class="panel-3 mod-tiny"
                         >
                             {sideMenuTopSweep.name}
-                            {sideMenuTopSweep.code ? <span class="hop">-{sideMenuTopSweep.code}</span> : null}
+                            {sideMenuTopSweep.code ? (
+                                <span class="hop">
+                                    -{sideMenuTopSweep.code}
+                                </span>
+                            ) : null}
                         </button>
                     </div>
                 </div>
@@ -284,9 +222,8 @@ const footerAttributionLink = compose(
             </div>
 
             <div id="side-menu-content">
-                <div class="flatside-button-wrapper">
-                    <!-- SIDE MENU LINKS -->
-                </div>
+                <!-- SIDE MENU LINKS -->
+                <SideMenuLinks />
             </div>
 
             <div
@@ -299,7 +236,9 @@ const footerAttributionLink = compose(
                         class="panel-2 mod-tiny"
                     >
                         {sideMenuBottomSweep.name}
-                        {sideMenuBottomSweep.code ? <span class="hop">-{sideMenuBottomSweep.code}</span> : null}
+                        {sideMenuBottomSweep.code ? (
+                            <span class="hop">-{sideMenuBottomSweep.code}</span>
+                        ) : null}
                     </button>
                 </div>
                 <div class="right-frame-top">
@@ -331,7 +270,9 @@ const footerAttributionLink = compose(
                         id={panel2.id}
                     >
                         {panel2.name}
-                        {panel2.code ? <span class="hop">-{panel2.code}</span> : null}
+                        {panel2.code ? (
+                            <span class="hop">-{panel2.code}</span>
+                        ) : null}
                     </button>
                 </div>
                 <div class="right-frame-top">
@@ -648,7 +589,9 @@ const footerAttributionLink = compose(
                         onclick={`topFunction(); playSound('${topButton.sound}')`}
                         id="topBtn"
                     >
-                        {topButton.code ? <span class="hop">{topButton.code}</span> : null}
+                        {topButton.code ? (
+                            <span class="hop">{topButton.code}</span>
+                        ) : null}
                         {topButton.name}
                     </button>
                     <div>
@@ -657,28 +600,36 @@ const footerAttributionLink = compose(
                             class="panel-3"
                         >
                             {panel3.name}
-                            {panel3.code ? <span class="hop">-{panel3.code}</span> : null}
+                            {panel3.code ? (
+                                <span class="hop">-{panel3.code}</span>
+                            ) : null}
                         </button>
                         <button
                             onclick={`playSoundAndRedirect('${panel4.sound}', '${panel4.link}')`}
                             class="panel-4"
                         >
                             {panel4.name}
-                            {panel4.code ? <span class="hop">-{panel4.code}</span> : null}
+                            {panel4.code ? (
+                                <span class="hop">-{panel4.code}</span>
+                            ) : null}
                         </button>
                         <button
                             onclick={`playSoundAndRedirect('${panel5.sound}', '${panel5.link}')`}
                             class="panel-5"
                         >
                             {panel5.name}
-                            {panel5.code ? <span class="hop">-{panel5.code}</span> : null}
+                            {panel5.code ? (
+                                <span class="hop">-{panel5.code}</span>
+                            ) : null}
                         </button>
                         <button
                             onclick={`playSoundAndRedirect('${panel6.sound}', '${panel6.link}')`}
                             class="panel-6"
                         >
                             {panel6.name}
-                            {panel6.code ? <span class="hop">-{panel6.code}</span> : null}
+                            {panel6.code ? (
+                                <span class="hop">-{panel6.code}</span>
+                            ) : null}
                         </button>
                         <div class="panel-spacer"></div>
                     </div>
@@ -688,7 +639,9 @@ const footerAttributionLink = compose(
                             class="panel-7"
                         >
                             {panel7.name}
-                            {panel7.code ? <span class="hop">-{panel7.code}</span> : null}
+                            {panel7.code ? (
+                                <span class="hop">-{panel7.code}</span>
+                            ) : null}
                         </button>
                     </div>
                 </div>
@@ -702,96 +655,24 @@ const footerAttributionLink = compose(
                     </div>
                     <main>
                         <!-- Start your content here. -->
-                        <h1 id={title.id} class={title.className}>
-                            {title.text}
-                        </h1>
-                        <h2 id={subtitle.id} class={subtitle.className}>
-                            {subtitle.text}
-                        </h2>
-                        <h3 id={version.id} class={version.className}>
-                            {version.text}
-                        </h3>
-                        <p id={introText.id} class={introText.className}>
-                            {introText.text}
-                        </p>
-                        <p
-                            id={introTextSecondary.id}
-                            class={introTextSecondary.className}
-                        >
-                            {introTextSecondary.text}
-                        </p>
-
-                        <h2>SLOTTED CONTENT</h2>
                         <slot />
-                        <hr />
-
-                        <div class="entry">
-                            <div class="lcars-text-bar justify-space-between">
-                                <span
-                                    id={entryTitle.id}
-                                    class={entryTitle.className}
-                                >
-                                    {entryTitle.text}
-                                </span>
-                                <span
-                                    id={entrySubtitle.id}
-                                    class={entrySubtitle.className}
-                                >
-                                    {entrySubtitle.text}
-                                </span>
-                            </div>
-
-                            <div class="entry-content">
-                                <div class="pics-left">
-                                    <img
-                                        class="border"
-                                        src={url("img/logos/sfcmd.png")}
-                                    />
-                                    <p class="caption" id={entryCaption.id}>
-                                        {entryCaption.text}
-                                    </p>
-                                </div>
-
-                                <div class="entry-text">
-                                    <p
-                                        id={entryText.id}
-                                        class={entryText.className}
-                                    >
-                                        {entryText.text}
-                                    </p>
-                                    <p
-                                        id={entryTextSecondary.id}
-                                        class={entryTextSecondary.className}
-                                    >
-                                        {entryTextSecondary.text}
-                                    </p>
-                                </div>
-                            </div>
-                            <hr class="lcars-bar" />
-                        </div>
-
                         <!-- End content area. -->
                     </main>
                     <footer>
                         <!-- Your copyright information is only a suggestion and you can choose to delete it. -->
                         <span
-                            id={footerCopyright.id}
-                            class={footerCopyright.className}
+                            id={footerText.id}
+                            class={footerText.className}
                         >
-                            {footerCopyright.text}
+                            {footerText.text}
                         </span>
                         <br />
-                        <!-- The following attribution must not be removed: -->
-                        <span
-                            id={footerAttributionText.id}
-                            class={footerAttributionText.className}
-                        >
-                            {footerAttributionText.text}
-                        </span>{" "}
-                        <a href={footerAttributionLink.id}>
-                            {footerAttributionLink.text}
-                        </a>
-                        .
+						<!-- Your copyright information is only a suggestion and you can choose to delete it. -->
+						Hope you enjoy peering through this site; steal from this website as you please.
+                        <br>
+						<!-- The following attribution must not be removed: -->
+						LCARS Inspired Website Template by <a href="https://www.thelcars.com">www.TheLCARS.com</a>.
+
                     </footer>
                 </div>
             </div>
