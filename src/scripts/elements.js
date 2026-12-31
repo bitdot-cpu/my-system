@@ -11,7 +11,6 @@ if (isMobile()) {
 }
 
 function toggleSideMenu() {
-    console.log('function toggleSideMenu() triggered');
     const sideMenu = document.getElementById('side-menu');
     const sideMenuTopSweep = document.getElementById('side-menu-top-sweep');
     const sideMenuBottomSweep = document.getElementById('side-menu-bottom-sweep');
@@ -27,7 +26,6 @@ function toggleSideMenu() {
     sideMenuBottomSweep.classList.remove('no-animations')
 }
 function openSideMenu() {
-    console.log('function openSideMenu() triggered');
     const sideMenu = document.getElementById('side-menu');
     const sideMenuWhitespace = document.getElementById('side-menu-whitespace');
     const sideMenuToggler = document.getElementById('side-menu-toggler');
@@ -47,7 +45,6 @@ function openSideMenu() {
     sideMenuBottomSweep.classList.add('is-blinking');
 }
 function closeSideMenu() {
-    console.log('function closeSideMenu() triggered');
     const sideMenu = document.getElementById('side-menu');
     const sideMenuWhitespace = document.getElementById('side-menu-whitespace');
     const sideMenuToggler = document.getElementById('side-menu-toggler');
@@ -70,9 +67,8 @@ document.addEventListener('click', (e) => {
     const sideMenu = document.getElementById('side-menu');
     const sideMenuToggler = document.getElementById('side-menu-toggler');
 
-    if (!isMobile() || sideMenu.classList.contains('is-collapsed')) { console.log(1); return};
+    if (!isMobile() || sideMenu.classList.contains('is-collapsed')) return;
     if (!sideMenu.contains(e.target) && !sideMenuToggler.contains(e.target)) {
-        console.log(2);
         closeSideMenu();
     }
 });
