@@ -13,6 +13,15 @@ if (isMobile()) {
     openSideMenu();
 }
 
+const sideMenuViewport = window.matchMedia('(max-width: 780px)');
+sideMenuViewport.addEventListener('change', (event) => {
+    if (event.matches) {
+        closeSideMenu();
+    } else {
+        openSideMenu();
+    }
+});
+
 function toggleSideMenu() {
     const sideMenu = document.getElementById('side-menu');
     const sideMenuTopSweep = document.getElementById('side-menu-top-sweep');

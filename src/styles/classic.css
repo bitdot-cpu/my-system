@@ -298,6 +298,8 @@ a:active {
 #column-3 {
 	flex: 1;
 	margin-inline: auto;
+	/* ME */
+	min-width: 0;
 }
 
 .wrap	{
@@ -1357,8 +1359,9 @@ main:has(.floor-heading) > *:nth-child(2) {
 
 .flexbox {
 	display: flex;
-	gap: 2vw;
-	flex-wrap: wrap;
+	/* ME EDITED */
+	gap: 0;
+	flex-wrap: nowrap;
 }
 
 .col {

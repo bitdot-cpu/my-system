@@ -10,7 +10,7 @@
         calc(-0.101818 + 0.099272727vw),
     , 1.21); */
 
-    --gutter-spacing: clamp(1rem, 2.5vw, 2 rem);
+    --gutter-spacing: clamp(1rem, 2.5vw, 2rem);
     --entry-padding: 1rem;
 }
 
@@ -247,11 +247,19 @@ a.flatside-button:active {
     overflow: hidden;
 }
 
+#side-menu-whitespace.is-collapsed {
+    flex-basis: 0;
+    width: 0;
+    min-width: 0;
+}
+
 .is-blinking {
 	animation: 0.3s blink 2;
 }
 
 #side-menu-whitespace {
+    flex: 0 0 var(--side-menu-width);
+    width: var(--side-menu-width);
     max-width: var(--side-menu-width);
     zoom: var(--side-menu-zoom);
 }
@@ -262,6 +270,8 @@ a.flatside-button:active {
     }
 
     #side-menu-whitespace {
+        flex-basis: 0;
+        width: 0;
         max-width: 0;
         overflow: hidden;
     }
@@ -500,7 +510,7 @@ a.flatside-button:active {
 
 .content-stream {
     flex: 1 1 0;
-    min-width: none;
+    min-width: 0;
 }
 
 .entry .border {
