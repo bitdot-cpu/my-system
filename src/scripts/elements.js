@@ -3,6 +3,9 @@
 // function playSound(audioId = "audio4")
 // function playSoundAndRedirect(audioId, url)
 // function goToAnchor(anchorId)
+
+// Side Menu
+
 const isMobile = () => window.matchMedia('(max-width: 780px)').matches;
 if (isMobile()) {
     closeSideMenu();
@@ -77,4 +80,3 @@ document.addEventListener('click', (e) => {
 window.toggleSideMenu = toggleSideMenu;
 window.openSideMenu = openSideMenu;
 window.closeSideMenu = closeSideMenu;
-

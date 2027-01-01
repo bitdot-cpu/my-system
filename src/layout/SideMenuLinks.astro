@@ -1,17 +1,17 @@
 ---
-import { url } from '../utils/config.js';
+import { url } from "../utils/helpers.js";
 ---
 
 <div class="flatside-button-wrapper">
     <a
-        href={url('/')}
+        href={url("/")}
         onclick="playSoundAndRedirect('audio2', '')"
         class="button-lilac"
     >
         Home
     </a>
     <a
-        href={url('/alters')}
+        href={url("/alters")}
         onclick="playSoundAndRedirect('audio2', '')"
         class="button-barley"
     >
@@ -29,7 +29,7 @@ import { url } from '../utils/config.js';
         <a
             href="#"
             onclick="playSoundAndRedirect('audio2', '')"
-            class="button-mars flatside-button-full"
+            class="button-mars"
         >
             Level 2
         </a>
@@ -44,7 +44,7 @@ import { url } from '../utils/config.js';
             <a
                 href="#"
                 onclick="playSoundAndRedirect('audio2', '')"
-                class="button-mars flatside-button-full"
+                class="button-mars"
             >
                 Wowie
             </a>

@@ -2,19 +2,8 @@
 import BaseLayout from "./BaseLayout.astro";
 import SideMenuLinks from "./SideMenuLinks.astro";
 
-interface ElementData {
-    name: string;
-    code: string;
-    link?: string;
-    sound?: string;
-    id?: string;
-}
-
-interface TextData {
-    text: string;
-    id?: string;
-    className?: string;
-}
+import type { ElementData, TextData } from "../utils/types.ts";
+import { compose } from "../utils/helpers.ts";
 
 interface Props {
     pageTitle?: string;
@@ -35,14 +24,6 @@ interface Props {
     banner?: Partial<TextData>;
     footerText?: Partial<TextData>;
 }
-
-const compose = <T extends object>(
-    defaults: T,
-    overrides: Partial<T> = {},
-): T => ({
-    ...defaults,
-    ...overrides,
-});
 
 const defaultSideMenuTopSweep: ElementData = {
     name: "001",
@@ -159,7 +140,8 @@ const {
 
 const pageTitle = compose(
     defaultPageTitle,
-    pageTitleOverrides ? { text: pageTitleOverrides } : {}, // Isn't this unnecessary??
+    // SYNTAX For composing objects with primitives: Making pageTitleOverrides a (partial) object for compose()
+    pageTitleOverrides ? { text: pageTitleOverrides } : {},
 );
 const sideMenuTopSweep = compose(
     defaultSideMenuTopSweep,
