@@ -1,0 +1,157 @@
+---
+const { panelTitle } = Astro.props;
+---
+
+<style>
+    :root {
+    --info-panel-width: clamp(260px, 70vw, 700px);
+    /* clamp(260px, 31vw, 400px); /* clamp(200px, 18vw, 280px); /* clamp(30%, 25vw, 70%) // 17% 23% */
+    --info-panel-sweep-height: clamp(57px, 7vh, 80px);
+    /* clamp(62px, 10vh, 80px); // 62px (slim) 95px (halfsized) */
+    --info-panel-zoom: 0.7;
+
+    /* Saved: changing to content-zoom */
+    /* --info-panel-content-zoom: clamp(0.82,
+        calc(-0.101818 + 0.099272727vw),
+    , 1.21); */
+
+    }
+
+    #info-panel {
+        margin-inline: auto;
+        width: var(--side-menu-width);
+        zoom: var(--side-menu-zoom);
+        background-color: black;
+        align-content: space-between;
+
+        height: calc((100vh) / (var(--side-menu-zoom)));
+        padding-top: 10px;
+        padding-bottom: 10px;
+        top: 0;
+        /* apparently needed */
+
+        position: sticky;
+        flex: 0 0 var(--info-panel-width);
+        z-index: 5;
+
+        display: flex;
+        flex-direction: column;
+    }
+
+    #info-panel,
+    #info-panel-top-sweep,
+    #info-panel-bottom-sweep {
+        transition: all 0.3s;
+    }
+
+    /* #info-panel,
+    #info-panel-top-sweep,
+    #info-panel-bottom-sweep {
+        max-width: 0;
+        overflow: hidden;
+    } */
+
+
+    @media (width <=780px) {
+        :root {
+            --info-panel-width: clamp(260px, 70vw, 400px);
+        }
+
+            max-width: 0;
+            overflow: hidden;
+        }
+
+        #info-panel {
+            box-shadow: 0 0 0 100vmax rgba(0, 0, 0, 0.6);
+        }
+
+        #info-panel {
+            box-shadow: 0 0 0 100vmax rgba(0, 0, 0, 0);
+    }
+    }
+
+    /* very weird, doesn't seem to apply but can't be erased?? */
+    #info-panel-top-sweep,
+    #info-panel-bottom-sweep {
+        display: flex;
+        position: fixed;
+        z-index: 102;
+        width: var(--info-panel-width);
+        padding-right: 1000;
+    }
+
+    #info-panel-top-sweep {
+        margin-inline: 0; /* to prevent it from squishing together */
+        margin-top: 15px;
+        overflow: hidden;
+    }
+
+    #info-panel-bottom-sweep {
+        margin-inline: 0; /* to prevent it from squishing together */
+        margin-bottom: 15px;
+        overflow: hidden;
+    }
+
+    /* #info-panel-content {
+        margin-top: calc(
+            (10px + var(--info-panel-sweep-height)) / var(--info-panel-zoom)
+        );
+        margin-bottom: calc(
+            (10px + var(--info-panel-sweep-height)) / var(--info-panel-zoom)
+        );
+
+        padding-left: 5px;
+
+        /* height: calc(68.65vh * (1 + var(--info-panel-zoom))); */
+        /* height: calc(
+            (100vh - 20px - (2 * (10px + var(--info-panel-sweep-height)))) /
+                (var(--info-panel-zoom))
+        );
+        overflow: scroll;
+        overscroll-behavior: contain;
+        scrollbar-width: none;
+    } */
+</style>
+
+<aside class="wrap-standard no-animations" id="info-panel">
+    <div class="wrap gap no-animations" id="info-panel-top-sweep">
+        <div class="left-frame">
+            <div>
+                <button
+                    onclick={`playSoundAndRedirect('', '')`}
+                    class="panel-3 mod-tiny"
+                >
+                    Close <span class="hop"> Menu </span>
+                </button>
+            </div>
+        </div>
+        <div class="right-frame">
+            <div class="bar-panel">
+                <div class="bar-6 mod-long"></div>
+                <!-- <div class="bar-10"></div> -->
+            </div>
+        </div>
+    </div>
+
+    <div id="info-panel-content">
+        <h2>{panelTitle}</h2>
+        <slot />
+    </div>
+
+    <div
+        class="wrap gap no-animations"
+        id="info-panel-bottom-sweep"
+    >
+        <div class="left-frame-top">
+            <button
+                onclick={`playSoundAndRedirect('', '')`}
+                class="panel-2 mod-tiny"
+            ></button>
+        </div>
+        <div class="right-frame-top">
+            <div class="bar-panel first-bar-panel">
+                <div class="bar-1 mod-long"></div>
+            </div>
+        </div>
+    </div>
+</aside>
