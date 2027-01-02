@@ -1075,7 +1075,8 @@ nav button	{
 	}
 }
 
-#topBtn {
+/* EDITED */
+.fixed-panel {
   display: none;
   position: fixed;
   bottom: 0;
@@ -1089,7 +1090,7 @@ nav button	{
   width: var(--lfw);
   padding-top: var(--left-frame-padding);
   padding-right: var(--left-frame-padding);
-  padding-bottom: 10vh;
+  padding-bottom: 5vh;
   background-color: var(--panel-top-button-color);
   text-align: right;
   line-height: 1;
@@ -1097,16 +1098,18 @@ nav button	{
   color: black;
   cursor: pointer;
 
-  @media (width <= 540px) {
-	padding-bottom: 6vh;
-  }
 }
 
-#topBtn:hover {
+.fixed-panel:hover {
   filter: brightness(115%);
 }
 
-#topBtn:active {
+#side-menu-fixed-toggler {
+	/* 2 * border-width +  var(--left-frame-padding) + padding-bottom + 1em */
+	bottom: calc(2 * 0.6rem + var(--left-frame-padding) + 5vh);
+}
+
+.fixed-panel:active {
 	filter: brightness(80%);
 }
 
@@ -1817,8 +1820,8 @@ code {
 	border-left: 40px solid var(--lcars-bar-start-color);
 	--text-bar-height: 40px;
 	--text-bar-spacing: 14px;
-	/* gap for multiple spans in one bar */
-	gap: 3em;
+	/* gap for multiple spans in one bar if not using .justify-space-around*/
+	/* gap: 3em; */
 
 	@media (width <= 950px) {
 		--text-bar-height: 30px;

@@ -3,16 +3,21 @@ import { url } from "../utils/helpers.js";
 
 
 document.addEventListener("touchstart", function () { }, false);
-let mybutton = document.getElementById("topBtn");
+let fixedPanels = [
+  document.getElementById("topBtn"),
+  document.getElementById("side-menu-fixed-toggler")
+];
 window.onscroll = function () { window.scrollFunction(); };
 function scrollFunction() {
-  if (!mybutton) return;
-  if (document.body.scrollTop > 200 || document.documentElement.scrollTop > 200) {
-    mybutton.style.display = "block";
-  } else {
-    mybutton.style.display = "none";
-  }
-}
+for (const panel of fixedPanels) {
+    if (!panel) return;
+    if (document.body.scrollTop > 200 || document.documentElement.scrollTop > 200) {
+      panel.style.display = "block";
+    } else {
+      panel.style.display = "none";
+    }
+
+}}
 function topFunction() {
   document.body.scrollTop = 0;
   document.documentElement.scrollTop = 0;

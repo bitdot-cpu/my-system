@@ -41,10 +41,12 @@ function openSideMenu() {
     const sideMenu = document.getElementById('side-menu');
     const sideMenuWhitespace = document.getElementById('side-menu-whitespace');
     const sideMenuToggler = document.getElementById('side-menu-toggler');
+    const sideMenuFixedToggler = document.getElementById('side-menu-fixed-toggler');
     const sideMenuTopSweep = document.getElementById('side-menu-top-sweep');
     const sideMenuBottomSweep = document.getElementById('side-menu-bottom-sweep');
 
     sideMenuToggler.innerHTML = '<span class="hop" aria-hidden="true">Hide</span>&nbsp;Menu';
+    sideMenuFixedToggler.innerHTML = '<span class="hop" aria-hidden="true">Hide</span>&nbsp;Menu';
     sideMenu.classList.remove('is-collapsed');
     sideMenuWhitespace.classList.remove('is-collapsed');
     sideMenuTopSweep.classList.remove('is-collapsed');
@@ -66,10 +68,12 @@ function closeSideMenu() {
     const sideMenu = document.getElementById('side-menu');
     const sideMenuWhitespace = document.getElementById('side-menu-whitespace');
     const sideMenuToggler = document.getElementById('side-menu-toggler');
+    const sideMenuFixedToggler = document.getElementById('side-menu-fixed-toggler');
     const sideMenuTopSweep = document.getElementById('side-menu-top-sweep');
     const sideMenuBottomSweep = document.getElementById('side-menu-bottom-sweep');
 
     sideMenuToggler.innerHTML = '<span class="hop" aria-hidden="true">Show</span>&nbsp;Menu';
+    sideMenuFixedToggler.innerHTML = '<span class="hop" aria-hidden="true">Show</span>&nbsp;Menu';
     sideMenu.classList.add('is-collapsed');
     sideMenuWhitespace.classList.add('is-collapsed');
     sideMenuTopSweep.classList.add('is-collapsed');

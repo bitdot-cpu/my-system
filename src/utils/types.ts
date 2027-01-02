@@ -4,6 +4,7 @@ export interface ElementData {
     link?: string;
     sound?: string;
     id?: string;
+    action?: string;
 }
 
 export interface TextData {
