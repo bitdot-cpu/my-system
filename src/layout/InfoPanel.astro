@@ -1,15 +1,18 @@
 ---
-const { panelTitle } = Astro.props;
+interface Props {
+    id: string;
+}
+const { id } = Astro.props;
 ---
 
 <style>
     :root {
-    --info-panel-width: clamp(260px, 50%, 700px);
-    --info-panel-sweep-height: clamp(57px, 7vh, 80px);
-    --info-panel-zoom: 0.7;
+        --info-panel-sweep-height: clamp(57px, 7vh, 80px);
+        --info-panel-zoom: 0.7;
     }
 
-    #info-panel {
+    .info-panel {
+        --info-panel-width: clamp(260px, 50%, 700px);
         margin: 0;
         width: var(--info-panel-width);
         max-width: 50%;
@@ -21,47 +24,37 @@ const { panelTitle } = Astro.props;
         top: 0;
         position: sticky;
         flex: 0 1 var(--info-panel-width);
-        z-index: 5;
+        z-index: 200;
         display: flex;
         flex-direction: column;
         overflow: hidden;
-        transition: all 0.3;
+        transition: all 0.3s;
     }
 
-    #info-panel.is-collapsed {
+    .info-panel[data-state="closed"] {
         flex-basis: 0;
         width: 0;
         min-width: 0;
         max-width: 0;
         padding-inline: 0;
-        opacity: 0;
         pointer-events: none;
         overflow: hidden;
+        /* opacity: 0; */
     }
 
-    @media (width <=780px) {
-        :root {
-            --info-panel-width: 100%;
-        }
-
-        .content-layout {
-            display: block;
-        }
-
-        #info-panel {
-            width: 200%;
-            max-width: 200%;
-            height: 100vh;
-            margin-left: -100%;
-        }
-
-        #info-panel.is-collapsed {
-            display: none;
-        }
+    .info-panel[data-state="fullscreen"] {
+        --info-panel-width: 100%;
+        width: 200%;
+        max-width: 200%;
+        height: 100vh;
+        margin-left: -100%;
+    }
+    .content-layout.full-screened-info-panel {
+        display: block;
     }
 
-    #info-panel-top-sweep,
-    #info-panel-bottom-sweep {
+    .info-panel-top-sweep,
+    .info-panel-bottom-sweep {
         display: flex;
         position: relative;
         z-index: 1;
@@ -70,36 +63,43 @@ const { panelTitle } = Astro.props;
         padding-right: 0;
     }
 
-    #info-panel-top-sweep {
+    .info-panel-top-sweep {
         margin-inline: 0; /* to prevent it from squishing together */
         margin-top: 15px;
         overflow: hidden;
     }
 
-    #info-panel-bottom-sweep {
+    .info-panel-bottom-sweep {
         margin-inline: 0; /* to prevent it from squishing together */
         margin-bottom: 15px;
         overflow: hidden;
     }
 
-    #info-panel-content {
+    .info-panel-content {
         flex: 1 1 auto;
         min-height: 0;
+        overflow: scroll;
         overscroll-behavior: contain;
-        scrollbar-width: none;
+        /* scrollbar-width: none; */
         padding: 10px 15px;
     }
 </style>
 
-<aside class="wrap-standard no-animations" id="info-panel">
-    <div class="wrap gap no-animations" id="info-panel-top-sweep">
+<aside
+    class="info-panel wrap-standard"
+    id={`info-panel-${id}`}
+    data-info-panel-root
+    data-state="closed"
+>
+    <div class="info-panel-top-sweep wrap gap">
         <div class="left-frame">
             <div>
                 <button
-                    onclick={`this.closest('#info-panel').classList.add('is-collapsed')`}
                     class="panel-3 mod-tiny"
+                    data-info-panel-button
+                    data-action="close"
                 >
-                    Close <span class="hop"> Menu </span>
+                    Close<span class="hop">&nbsp;Panel</span>
                 </button>
             </div>
         </div>
@@ -112,15 +112,11 @@ const { panelTitle } = Astro.props;
         </div>
     </div>
 
-    <div id="info-panel-content">
-        <h2>{panelTitle}</h2>
+    <div class="info-panel-content">
         <slot />
     </div>
 
-    <div
-        class="wrap gap no-animations"
-        id="info-panel-bottom-sweep"
-    >
+    <div class="info-panel-bottom-sweep wrap gap">
         <div class="left-frame-top">
             <button
                 onclick={`playSoundAndRedirect('', '')`}
@@ -135,3 +131,154 @@ const { panelTitle } = Astro.props;
         </div>
     </div>
 </aside>
+
+<script>
+    // function setInfoPanelState(panel: HTMLElement, state: 'side' | 'fullscreen' | 'closed') {
+    //     panel.
+    //     switch (state) {
+    //         case 'side':
+
+    //             break;
+
+    //         default:
+    //             break;
+    //     }
+    // }
+
+    // const isMobile = () => window.matchMedia("(max-width: 780px)").matches;
+    // if (isMobile()) {
+    //     closeSideMenu();
+    // } else {
+    //     openSideMenu();
+    // }
+
+    // const sideMenuViewport = window.matchMedia("(max-width: 780px)");
+    // sideMenuViewport.addEventListener("change", (event) => {
+    //     if (event.matches) {
+    //         closeSideMenu();
+    //     } else {
+    //         openSideMenu();
+    //     }
+    // });
+
+    function infoPanelUpdatePageLayoutResponsive(panel: HTMLElement) {
+        const CONTENTLAYOUTCLASSMODIFIER = "full-screened-info-panel";
+        const sideMenu = document.getElementById("side-menu");
+        const sideMenuIsCollapsed =
+            sideMenu?.classList.contains("is-collapsed");
+
+        if (panel.dataset.state === "closed") {
+            panel
+                .closest(".content-layout")
+                ?.classList.remove(CONTENTLAYOUTCLASSMODIFIER);
+            return;
+        }
+
+        const THRESHOLD = sideMenuIsCollapsed ? 840 : 1360; // window width in px
+        const shouldBeFullScreen = window.innerWidth <= THRESHOLD;
+        if (shouldBeFullScreen) {
+            panel.dataset.state = "fullscreen";
+            panel
+                .closest(".content-layout")
+                ?.classList.add(CONTENTLAYOUTCLASSMODIFIER);
+        } else {
+            panel
+                .closest(".content-layout")
+                ?.classList.remove(CONTENTLAYOUTCLASSMODIFIER);
+            panel.dataset.state = "side";
+        }
+        panel.dataset.state = shouldBeFullScreen ? "fullscreen" : "side";
+    }
+
+    function closeInfoPanel(panel: HTMLElement) {
+        playSound("audio1");
+        panel.dataset.state = "closed";
+        infoPanelUpdatePageLayoutResponsive(panel);
+    }
+
+    function openInfoPanel(panel: HTMLElement) {
+        playSound("audio1");
+        const panels = document.querySelectorAll<HTMLElement>(".info-panel");
+        for (const panelElement of panels) {
+            closeInfoPanel(panelElement);
+        }
+        panel.dataset.state = "tmp-opening";
+        infoPanelUpdatePageLayoutResponsive(panel);
+    }
+
+    window.addEventListener("resize", () => {
+        const panels = document.querySelectorAll<HTMLElement>(
+            "[data-info-panel-root]",
+        );
+
+        for (const panelElement of panels) {
+            infoPanelUpdatePageLayoutResponsive(panelElement);
+        }
+    });
+
+    document.addEventListener("lcars:sideMenuUpdate", (event) => {
+        if (!(event instanceof CustomEvent)) return;
+        if (!(event.detail.type === "toggle")) return;
+        const panels = document.querySelectorAll<HTMLElement>(
+            "[data-info-panel-root]",
+        );
+
+        for (const panelElement of panels) {
+            infoPanelUpdatePageLayoutResponsive(panelElement);
+        }
+    });
+
+    document.addEventListener("click", (event) => {
+        if (!(event.target instanceof HTMLElement)) return; // SYNTAX: Guardrail for typescript
+
+        const trigger = event.target.closest<HTMLElement>(
+            "[data-info-panel-button]",
+        );
+        if (!trigger) return;
+
+        const root = trigger.closest<HTMLElement>("[data-info-panel-root]");
+        if (!root) return;
+
+        switch (trigger.dataset.action) {
+            case "close":
+                closeInfoPanel(root);
+                break;
+
+            default:
+                break;
+        }
+    });
+
+    document.addEventListener("lcars:entry", (event) => {
+        // lcars:entry is custom type in env.d.ts
+
+        const target = document.querySelector<HTMLElement>(
+            event.detail.dataset.target ?? "",
+        );
+        if (!target) return;
+        // if (!(dataset.target?.includes('.info-panel'))) return;
+        if (!target.hasAttribute("data-info-panel-root")) return;
+
+        switch (event.detail.dataset.action) {
+            case "toggle":
+                switch (target.dataset.state) {
+                    case "side":
+                    case "fullscreen":
+                        closeInfoPanel(target);
+                        break;
+
+                    case "closed":
+                        openInfoPanel(target);
+                        break;
+
+                    default:
+                        break;
+                }
+                break;
+
+            default:
+                return;
+            // break;
+        }
+    });
+</script>

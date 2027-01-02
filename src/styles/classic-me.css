@@ -505,7 +505,6 @@ a.flatside-button:active {
     display: flex;
     flex-direction: row;
     align-items: start;
-    gap: var(--gutter-spacing);
 }
 
 .content-stream {

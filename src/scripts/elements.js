@@ -55,6 +55,12 @@ function openSideMenu() {
     void sideMenu.offsetWidth; // trigger reflow
     sideMenuTopSweep.classList.add('is-blinking');
     sideMenuBottomSweep.classList.add('is-blinking');
+
+    document.dispatchEvent(new CustomEvent('lcars:sideMenuUpdate', {
+        detail: {
+            type: 'toggle', sideMenuIsCollapsed: false
+        }
+    }));
 }
 function closeSideMenu() {
     const sideMenu = document.getElementById('side-menu');
@@ -74,6 +80,12 @@ function closeSideMenu() {
     void sideMenu.offsetWidth; // trigger reflow
     sideMenuTopSweep.classList.add('is-blinking');
     sideMenuBottomSweep.classList.add('is-blinking');
+
+    document.dispatchEvent(new CustomEvent('lcars:sideMenuUpdate', {
+        detail: {
+            type: 'toggle', sideMenuIsCollapsed: true
+        }
+    }));
 }
 document.addEventListener('click', (e) => {
     const sideMenu = document.getElementById('side-menu');
