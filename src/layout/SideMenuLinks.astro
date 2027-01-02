@@ -5,17 +5,24 @@ import { url } from "../utils/helpers.js";
 <div class="flatside-button-wrapper">
     <a
         href={url("/")}
-        onclick="playSoundAndRedirect('audio2', '')"
+        onclick="playSound('audio2')"
         class="button-lilac"
     >
         Home
     </a>
     <a
         href={url("/alters")}
-        onclick="playSoundAndRedirect('audio2', '')"
+        onclick="playSound('audio2')"
         class="button-barley"
     >
         Alters
+    </a>
+    <a
+        href={url("/website")}
+        onclick="playSound('audio2')"
+        class="button-starlight"
+    >
+        Website
     </a>
 
     <!-- <div class="flatside-button-wrapper">

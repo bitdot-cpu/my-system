@@ -4,8 +4,57 @@ import { url } from "../utils/helpers.js";
 ---
 
 <LcarsClassicLayout pageTitle="Home" banner={{ text: "Home • 001" }}>
-    <h1>Hello</h1>
-    <h2>Welcome to LCARS &#149; Classic Theme</h2>
-    <h3 class="font-orange">Version 26</h3>
-    <p>Live long and prosper.</p>
+    <h1>markup's holodeck</h1>
+    <h2 class="font-salmon">Welcome to my website holodeck!</h2>
+    <p>
+        This is my place for showing my interests, dumping Star Trek stuff, info
+        bout me and my alters, etc.
+    </p>
+    <p>Click "Show menu" to navigate the site if the menu's closed</p>
+    <h4 class="font-barley">
+        This site is under construction and will be updated periodically
+    </h4>
+
+    <div class="image-frame">
+        <div class="imgf-title">
+            <div class="h4-wrapper">
+                <h4>Featured Pages</h4>
+            </div>
+        </div>
+        <div class="imgf-image-body">
+            <div class="image-holder">
+                <div class="buttons">
+                    <a
+                        onclick="playSound('audio2')"
+                        class="button-barley"
+                        href={url("alters")}
+                    >
+                        My alters
+                    </a>
+                    <a
+                        onclick="playSound('audio2')"
+                        class="button-starlight"
+                        href={url("website")}
+                    >
+                        About this website
+                    </a>
+                    <!-- <a
+                        onclick="playSound('audio2')"
+                        class="button-barley"
+                        href={url("alters")}
+                    ></a> -->
+                </div>
+            </div>
+        </div>
+        <div class="imgf-base">
+            <div class="imgf-block-1"></div>
+            <div class="imgf-block-2"></div>
+            <div class="imgf-block-3"></div>
+            <div class="imgf-block-4"></div>
+            <div class="imgf-block-5"></div>
+        </div>
+    </div>
+    <h3>
+        <em>Live long and prosper.</em>
+    </h3>
 </LcarsClassicLayout>

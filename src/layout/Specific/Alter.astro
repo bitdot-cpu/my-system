@@ -1,0 +1,25 @@
+---
+interface Props {
+    name: string;
+    pronouns?: string;
+}
+const { name, pronouns } = Astro.props;
+---
+<div
+    class="entry"
+    data-entry-openable
+    data-action="toggle"
+    data-target={`#info-panel-${name.toLowerCase()}`}
+>
+    <div class="lcars-text-bar justify-space-between">
+        <span>{name}</span>
+        <span>{pronouns ?? ''}</span>
+    </div>
+
+    <div class="entry-content">
+        <div class="entry-text">
+            <slot />
+        </div>
+    </div>
+    <hr class="lcars-bar" />
+</div>

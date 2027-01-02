@@ -1,8 +1,7 @@
 ---
 import LcarsClassicLayout from "../layout/LcarsClassicLayout.astro";
 import InfoPanel from "../layout/InfoPanel.astro";
-
-import { url } from "../utils/helpers.js";
+import Alter from "../layout/Specific/Alter.astro";
 ---
 
 <!-- EXAMPLE of entry with border picture
@@ -16,12 +15,9 @@ import { url } from "../utils/helpers.js";
         <p>love</p>
         <p>yourself</p>
     </div>
-</div> -->
 
-<LcarsClassicLayout pageTitle="Alters" banner={{ text: "Alters • 002" }}>
-    <div class="content-layout">
-        <div class="content-stream">
-            <div
+    EXAMPLE of manual alter
+    <div
                 class="entry"
                 data-entry-openable
                 data-action="toggle"
@@ -33,108 +29,332 @@ import { url } from "../utils/helpers.js";
                 </div>
 
                 <div class="entry-content">
-                    <div class="pics-left">
-                        <img class="border" src={url("img/logos/sfcmd.png")} />
-                        <p class="caption">Data</p>
-                    </div>
-
-                    <div class="entry-text">
-                        <p>love</p>
-                        <p>yourself</p>
-                    </div>
+                    <div class="entry-text"></div>
                 </div>
                 <hr class="lcars-bar" />
             </div>
-            <div
-                class="entry"
-                data-entry-openable
-                data-action="toggle"
-                data-target="#info-panel-ember"
-            >
-                <div class="lcars-text-bar justify-space-between">
-                    <span>Ember</span>
-                    <span>it/its</span>
-                </div>
+</div> -->
 
-                <div class="entry-content">
-                    <div class="pics-left">
-                        <img class="border" src={url("img/logos/sfcmd.png")} />
-                        <p class="caption">Data</p>
-                    </div>
+<LcarsClassicLayout pageTitle="Alters" banner={{ text: "Alters • 002" }}>
+    <h2>Alters?</h2>
+    <p>
+        The wonderful menagerie of people that live in my head (See: Plurality). We live together and share a body, and
+        we've gotten to know each other pretty well and gotten along pretty nicely (some of us better than others).
+        Plurality's helped us to survive and is a very big part of how we're managing so well, despite it's downsides.
+    </p>
 
-                    <div class="entry-text">
-                        <p>love</p>
-                        <p>yourself</p>
-                    </div>
-                </div>
-                <hr class="lcars-bar" />
-            </div>
-            <div
-                class="entry"
-                data-entry-openable
-                data-action="toggle"
-                data-target="#info-panel-cove"
-            >
-                <div class="lcars-text-bar justify-space-between">
-                    <span>cove</span>
-                    <span>it/its</span>
-                </div>
+    <h1>Alter List</h1>
+    <p>
+        If you wanna get to know me then take a gander at my wares (opens my robe to reveal a smattering of alters)...
+        <br>
+        <span class="font-orange">Click on the entries to reveal more info</span> <br>
+        <em>will be progressively updated; detailed info coming soon™</em>
+    </p>
+    <h3>Quick links</h3>
+    <div class="buttons justify-space-around">
+        <a onclick="playSound('audio2')" class="button-andorian-blue" href="#public-alters">Public Alters</a>
+        <a onclick="playSound('audio2')" class="button-command-gold" href="#home-alters">Alters at Home</a>
+        <a onclick="playSound('audio2')" class="button-starlight" href="#disembodied-alters">Disembodied Voices</a>
+        <a onclick="playSound('audio2')" class="button-martian" href="#rare-alters">Rare Alters</a>
+    </div>
+    <div class="content-layout">
+        <div class="content-stream">
+            <section id="public-alters">
+                <h2>Public Alters</h2>
+                <p>While not all of them are specifically social alters, you'll probably see these alters the most when
+                    interacting with me – if you wanna know who i am atm, look here first</p>
+                <Alter name='Evil' pronouns='he/they'>
+                    "Evil Twin". Social fun-loving energetic alter who does whatever the fuck he wants / "doesn't give a
+                    shit".
+                </Alter>
+                <Alter name='Vy' pronouns='he/him'>
+                    Resident femboy, underfucked™ (not anymore ig lmfao). Is Kat's boywife &lt;3
+                </Alter>
+                <Alter name='Kat' pronouns='he/him'>
+                    Resident catboyy. Want cuddles :3 Is Vy's cat. Very hyperactive (autistic?) and yippietastic and
+                    full of
+                    energy
+                </Alter>
+                <Alter name='Carcass' pronouns='it/its'>
+                    Nonhuman/alterhuman cryptid with up to 8 limbs and other varying traits. Packed with
+                    depersonalization
+                    and derealization to the point that it doesn't believe anything is real or that we can know anything
+                    for
+                    certain (most likely to experience psychotic episodes). Freaky aroace (the experimenting repulsed
+                    kind);
+                    objectum. Chronic sensory seeker – will hurt itself or trigger itself with trypophobic imagery
+                    (loves
+                    patterns) or things like gore.
+                </Alter>
+                <Alter name='Celestine' pronouns='she/her'>
+                    Formerly Ember. Woman. Lesbian (Bi) (but isn't inclined to date men at all). Kinda like the older
+                    sister
+                    to our system. In practice acts similar to Vy (but they're not actually that similar)
+                </Alter>
+                <Alter name='Monarch' pronouns='he/she/they'>
+                    Bigender leaning primarily towards being a woman (is fem) but is both ends of the gender spectrum.
+                    Hopelessly lesbian for women and shamelessly gay for men. Capable of doing stuff. Gentle caretaker
+                </Alter>
+                <Alter name='PILOT' pronouns='it/its'>
+                    Machine-like guy who's capable and reliable. Loves organising and being tidy (contrary to the rest
+                    of
+                    us); can just clean up and do chores. Moves with broad sure strides and is calculating with his
+                    movements (as with everything else); loves going on walks. Agender (used to be apronoun/prefers no
+                    pronouns) and aroace. PILOT (name capitalized) is part of the PILOT subsystem (really?)
+                </Alter>
+                <Alter name="Autopilot" pronouns="AM/AM">
+                    Semiverbal machine-thing near-constantly dissociating. Reliable insofar as can dissociate through
+                    most
+                    situations or ignore all discomfort and disgust to just get whatever it is done, and spends as
+                    little
+                    energy as possible doing so. Hates speaking with AM's mouth but still likes talking; has a
+                    countenance
+                    that'd indicate "sick of this shit" regardless of AM's emotions. Agender and Aroace. Part of the
+                    PILOT
+                    subsystem
+                </Alter>
+                <Alter name='Elim' pronouns='he/him'>
+                    "Elim Garak". Serious-looking deadpan straight man (like the comedy straight man not that straight
+                    man –
+                    he's gay too). Takes after Garak (Star Trek DS9) and the Teal'c (Stargate SG1); named himself after
+                    the
+                    bi lizard spy from DS9. Has a gravelly voice. Part of the PILOT subsystem.
+                </Alter>
+                <Alter name='Haze' pronouns='all'>
+                    Haze a.k.a Cope, any/all with high emphasis on the <em>all</em> (use all pronouns and switch em up
+                    often). Always drunk nonstop at all times – can't stand still without almost toppling over every 5
+                    seconds and can't walk straight for his life; almost always smiling or laughing and giggling –
+                    happy-go-lucky. Her gender is Yes Please (all) and it's sexuality is 'Sex? Yes Please!' (all)
+                    (Promiscuous)
+                </Alter>
+            </section>
 
-                <div class="entry-content">
-                    <div class="pics-left">
-                        <img class="border" src={url("img/logos/sfcmd.png")} />
-                        <p class="caption">Data</p>
-                    </div>
+            <section id="home-alters">
+                <h2>Alters at home</h2>
+                <p>You're less likely to see these alters, although occassionally they'll front outside too</p>
+                <Alter name='Faramir' pronouns='he/him'>
+                    (The most verbose mf out there and does whatever he can to make his sentences as obtuse and hard to
+                    understand as possible while taking a long time to do so /lh; i'll let him write his page because
+                    he'd want to)
+                </Alter>
+                <Alter name='Cove' pronouns='he/him'>
+                    Guy who can actually do work and be productive and manage his time – does it way easier than the
+                    rest of us; will get pissed at us for being lazy and stupid (as in wasting time). Is cheerful and
+                    smiley (unless when he's pissed)
+                </Alter>
+                <Alter name='Ritchie' pronouns='he/him'>
+                    a.k.a Guy. Productive and capable, similar to Cove, but less cheerful while doing so (neutral or
+                    tired
+                    countenance)
+                </Alter>
+                <Alter name='Flint' pronouns='he/him'>
+                    Wolfboy alterhuman. Protector. Will be harsh or stiff if need be – can kinda be a dick sometimes but
+                    it's alr. Usually just done with everything (as in 'sick of this shit'). Loves going on walks
+                </Alter>
+                <Alter name='Gravy' pronouns='he/him'>
+                    Little; a defense mechanism. Moves slowly and stiffly and carefully. Won't divulge his purpose or
+                    particulars.
+                </Alter>
+                <Alter name='Morgan' pronouns='he/him'>
+                    Resident 6" 30 year old man. He's just a chill guy.
+                </Alter>
+                <Alter name='Mark' pronouns='he/him'>
+                    Depressed stress-holder/anxiety-holder. Chronically dysfunctional procrastinator and overthinker and
+                    stresser. Suicidal – has a thing with him n Percy. Second most likely to have a psychotic episode or
+                    to
+                    have a verbal shutdown
+                </Alter>
+                <Alter name='Percy' pronouns='he/him'>
+                    Persecutor with a self-hatred and martyr complex who cares deeply about his parents (more than
+                    anything
+                    else)
+                </Alter>
+                <Alter name='Veronica' pronouns='they/them'>
+                    a.k.a Dusk. Species kin to the Minecraft husk. Sensory issues galore. every surface of their skin
+                    always
+                    feels really uncomfortable, whether exposed to the air or itching at the fabric. also quite
+                    irritable at
+                    times, but honestly doing quite well considering the circumstances
+                </Alter>
+                <Alter name='Squidgy' pronouns='he/it'>
+                    a.k.a Slugg a.k.a Slop. squidginess incarnate. very slow in forming words n thoughts, keeps
+                    repeating
+                    itself 'to get it'; also very slow in acting on his thoughts n moving. everything feels bland/gooey
+                </Alter>
+            </section>
 
-                    <div class="entry-text">
-                        <p>love</p>
-                        <p>yourself</p>
-                    </div>
-                </div>
-                <hr class="lcars-bar" />
-            </div>
-            <div
-                class="entry"
-                data-entry-openable
-                data-action="toggle"
-                data-target="#info-panel-jackass"
-            >
-                <div class="lcars-text-bar justify-space-between">
-                    <span>jackass</span>
-                    <span>it/its</span>
-                </div>
+            <section id="disembodied-alters">
+                <h2>Disembodied voices</h2>
+                <p>Non-fronting (or rarely fronting) alters, just sitting back and talking</p>
+                <Alter name='Rudy' pronouns='he/him'>
+                    a.k.a. Bluwie. Little and social anxiety holder (from middle school). Gets struck with Cupid's arrow
+                    really easily (IYKWIM LMFAOOO). Needs to learn to shut up /lh
+                </Alter>
+                <Alter name='Scarecrow' pronouns='he/any'>
+                    Genuinely horrifying. The dark blob behind you/me. This mf never fronts and doesn't even consider
+                    himself as part of us ("just a voice in our head"), just looms scarily, stares motherfuckerly
+                    (dread)
+                    (red eyes), that turns with us so we can never see him but only feel his presence behind us. creepy
+                    ass
+                    mofo.
+                    he's a catastrophe crow / crow 64 "fictive" (probably). Has a thing going with carcass
+                </Alter>
+                <Alter name='ITG' pronouns='he/it'>
+                    Stands for intrusive thoughts guy because he's horrible and awful and most likely a symptom of
+                    something, what he does is self explanatory methinks.
+                </Alter>
+                <Alter name='Crittic' pronouns='he/him'>
+                    Disembodied voice as an overly nitpicky critic about literally everything we do insofar as thinking
+                    it's
+                    cringe or unbecomming. Yes his name <em>is</em> misspelled
+                </Alter>
+            </section>
 
-                <div class="entry-content">
-                    <div class="pics-left">
-                        <img class="border" src={url("img/logos/sfcmd.png")} />
-                        <p class="caption">Data</p>
-                    </div>
-
-                    <div class="entry-text">
-                        <p>love</p>
-                        <p>yourself</p>
-                    </div>
-                </div>
-                <hr class="lcars-bar" />
-            </div>
-            <hr class="lcars-bar" />
-            <div>
-                <p></p>
-            </div>
+            <section id="rare-alters">
+                <h2>Rare alters</h2>
+                <p>The ones that we see quite rarely, fragments, or the like, in descending order (fronting more often
+                    first)</p>
+                <Alter name='René' pronouns='he/him'>
+                    Slightly British inflection (not as much as Fara)
+                </Alter>
+                <Alter name='Jackie' pronouns='he/him'>
+                    Introject of an old friend (don't know what he's doing here)
+                </Alter>
+                <Alter name='Dusty' pronouns='he/him'>
+                    Like Veronica but so so much worse; absolutely can't handle hair at all (even facial fuzz) and so is
+                    understandably constantly suffering (poor guy lmao)
+                </Alter>
+                <Alter name='Deep' pronouns='it/its'>
+                    "Deep Thought" / "Hail Mary". Only fronted once so far – probably a fragment; is obsessed with
+                    sci-fi
+                    (as many of us are) and can't take it's mind off it – guy fucking named itself after the machine
+                    from
+                    HGTTG and the spaceship from PHM
+                </Alter>
+            </section>
         </div>
-        <InfoPanel id="carcass">
-            <hr class="lcars-bar" />
-            <h3>carcass</h3>
-            <hr class="lcars-bar" />
+        <InfoPanel id='Vy' title='Vy' subtitle='he/him'>
+            Resident femboy, underfucked™ (not anymore ig lmfao). Is Kat's boywife &lt;3
         </InfoPanel>
-        <InfoPanel id="ember" title="ember" subtitle="she/her" />
-        <InfoPanel id="cove" title="cove" />
-        <InfoPanel
-            id="jackass"
-            title="jackass"
-            bottomSweep={{
-                name: "Yay",
-            }}
-        />
+        <InfoPanel id='Kat' title='Kat' subtitle='he/him'>
+            Resident catboyy. Want cuddles :3 Is Vy's cat. Very hyperactive (autistic?) and yippietastic and full of
+            energy
+        </InfoPanel>
+        <InfoPanel id='Evil' title='Evil Twin' subtitle='he/they'>
+            Social fun-loving energetic alter who does whatever the fuck he wants / "doesn't give a shit".
+        </InfoPanel>
+        <InfoPanel id="Autopilot" title="Autopilot" subtitle="AM/AM">
+            Semiverbal machine-thing near-constantly dissociating. Reliable insofar as can dissociate through most
+            situations or ignore all discomfort and disgust to just get whatever it is done, and spends as little energy
+            as possible doing so. Hates speaking with AM's mouth but still likes talking; has a countenance that'd
+            indicate "sick of this shit" regardless of AM's emotions. Agender and Aroace. Part of the PILOT subsystem
+        </InfoPanel>
+        <InfoPanel id='Carcass' title='Carcass' subtitle='it/its'>
+            Nonhuman/alterhuman cryptid with up to 8 limbs and other varying traits. Packed with depersonalization and
+            derealization to the point that it doesn't believe anything is real or that we can know anything for certain
+            (most likely to experience psychotic episodes). Freaky aroace (the experimenting repulsed kind); objectum.
+            Chronic sensory seeker – will hurt itself or trigger itself with trypophobic imagery (loves patterns) or
+            things like gore.
+        </InfoPanel>
+        <InfoPanel id='Celestine' title='Celestine' subtitle='she/her'>
+            Formerly Ember. Woman. Lesbian (Bi) (but isn't inclined to date men at all). Kinda like the older sister to
+            our system. In practice acts similar to Vy (but they're not actually that similar)
+        </InfoPanel>
+        <InfoPanel id='Cove' title='Cove' subtitle='he/him'>
+            Guy who can actually do work and be productive and manage his time – does it way easier than the rest of us;
+            will get pissed at us for being lazy and stupid (as in wasting time). Is cheerful and smiley (unless when
+            he's pissed)
+        </InfoPanel>
+        <InfoPanel id='Crittic' title='Crittic' subtitle='he/him'>
+            Disembodied voice as an overly nitpicky critic about literally everything we do insofar as thinking it's
+            cringe or unbecomming. Yes his name <em>is</em> misspelled
+        </InfoPanel>
+        <InfoPanel id='Dusty' title='Dusty' subtitle='he/him'>
+            Like Veronica but so so much worse; absolutely can't handle hair at all (even facial fuzz) and so is
+            understandably constantly suffering (poor guy lmao)
+        </InfoPanel>
+        <InfoPanel id='Deep' title='Deep Thought/ Mary' subtitle='it/its'>
+            Only fronted once so far – probably a fragment; is obsessed with sci-fi (as many of us are) and can't take
+            it's mind off it – guy fucking named itself after the machine from HGTTG and the spaceship from PHM
+        </InfoPanel>
+        <InfoPanel id='Elim' title='Elim Garak' subtitle pronouns='he/him'>
+            Serious-looking deadpan straight man (like the comedy straight man not that straight man – he's gay too).
+            Takes after Garak (Star Trek DS9) and the Teal'c (Stargate SG1); named himself after the bi lizard spy from
+            DS9. Has a gravelly voice. Part of the PILOT subsystem.
+        </InfoPanel>
+        <InfoPanel id='Faramir' title='Faramir' subtitle='he/him'>
+            (The most verbose mf out there and does whatever he can to make his sentences as obtuse and hard to
+            understand as possible while taking a long time to do so /lh; i'll let him write his page because he'd want
+            to)
+        </InfoPanel>
+        <InfoPanel id='Flint' title='flint' subtitle='he/him'>
+            Wolfboy alterhuman. Protector. Will be harsh or stiff if need be – can kinda be a dick sometimes but it's
+            alr. Usually just done with everything (as in 'sick of this shit'). Loves going on walks
+        </InfoPanel>
+        <InfoPanel id='Gravy' title='Gravy' subtitle='he/him'>
+            Little; a defense mechanism. Moves slowly and stiffly and carefully. Won't divulge his purpose or
+            particulars.
+        </InfoPanel>
+        <InfoPanel id='Haze' title='Haze' subtitle='all'>
+            Haze a.k.a Cope, any/all with high emphasis on the <em>all</em> (use all pronouns and switch em up often).
+            Always drunk nonstop at all times – can't stand still without almost toppling over every 5 seconds and can't
+            walk straight for his life; almost always smiling or laughing and giggling – happy-go-lucky. Her gender is
+            Yes Please (all) and it's sexuality is 'Sex? Yes Please!' (all) (Promiscuous)
+        </InfoPanel>
+        <InfoPanel id='ITG' title='ITG' subtitle='he/it'>
+            Stands for intrusive thoughts guy because he's horrible and awful and most likely a symptom of something,
+            what he does is self explanatory methinks.
+        </InfoPanel>
+        <InfoPanel id='Jackie' title='Jackie' subtitle='he/him'>
+            Introject of an old friend (don't know what he's doing here)
+        </InfoPanel>
+        <InfoPanel id='Morgan' title='Morgan' subtitle='he/him'>
+            Resident 6" 30 year old man. He's just a chill guy.
+        </InfoPanel>
+        <InfoPanel id='Mark' title='Mark' subtitle='he/him'>
+            Depressed stress-holder/anxiety-holder. Chronically dysfunctional procrastinator and overthinker and
+            stresser. Suicidal – has a thing with him n Percy. Second most likely to have a psychotic episode or to have
+            a verbal shutdown
+        </InfoPanel>
+        <InfoPanel id='Monarch' title='Monarch' subtitle='he/she/they'>
+            Bigender leaning primarily towards being a woman (is fem) but is both ends of the gender spectrum.
+            Hopelessly lesbian for women and shamelessly gay for men. Capable of doing stuff. Gentle caretaker
+        </InfoPanel>
+        <InfoPanel id='Percy' title='Percy' subtitle='he/him'>
+            Persecutor with a self-hatred and martyr complex who cares deeply about his parents (more than anything
+            else)
+        </InfoPanel>
+        <InfoPanel id='PILOT' title='PILOT' subtitle='it/its'>
+            Machine-like guy who's capable and reliable. Loves organising and being tidy (contrary to the rest of us);
+            can just clean up and do chores. Moves with broad sure strides and is calculating with his movements (as
+            with everything else); loves going on walks. Agender (used to be apronoun/prefers no pronouns) and aroace.
+            PILOT (name capitalized) is part of the PILOT subsystem (really?)
+        </InfoPanel>
+        <InfoPanel id='René' title='René' subtitle='he/him'>
+            Slightly British inflection (not as much as Fara)
+        </InfoPanel>
+        <InfoPanel id='Ritchie' title='Ritchie' subtitle='he/him'>
+            a.k.a Guy. Productive and capable, similar to Cove, but less cheerful while doing so (neutral or tired
+            countenance)
+        </InfoPanel>
+        <InfoPanel id='Rudy' title='Rudy' subtitle='he/him'>
+            a.k.a. Bluwie. Little and social anxiety holder (from middle school). Gets struck with Cupid's arrow really
+            easily (IYKWIM LMFAOOO). Needs to learn to shut up /lh
+        </InfoPanel>
+        <InfoPanel id='Scarecrow' title='Scarecrow' subtitle='he/any'>
+            Genuinely horrifying. The dark blob behind you/me. This mf never fronts and doesn't even consider himself as
+            part of us ("just a voice in our head"), just looms scarily, stares motherfuckerly (dread) (red eyes), that
+            turns with us so we can never see him but only feel his presence behind us. creepy ass mofo.
+            he's a catastrophe crow / crow 64 "fictive" (probably). Has a thing going with carcass
+        </InfoPanel>
+        <InfoPanel id='Squidgy' title='Squidgy' subtitle='he/it'>
+            a.k.a Slugg a.k.a Slop. squidginess incarnate. very slow in forming words n thoughts, keeps repeating itself
+            'to get it'; also very slow in acting on his thoughts n moving. everything feels bland/gooey
+        </InfoPanel>
+        <InfoPanel id='Veronica' title='Veronica' subtitle='they/them'>
+            a.k.a Dusk. Species kin to the Minecraft husk. Sensory issues galore. every surface of their skin always
+            feels really uncomfortable, whether exposed to the air or itching at the fabric. also quite irritable at
+            times, but honestly doing quite well considering the circumstances
+        </InfoPanel>
     </div>
 </LcarsClassicLayout>

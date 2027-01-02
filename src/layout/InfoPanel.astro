@@ -14,8 +14,8 @@ const defaultBottomSweep: ElementData = {
     action: "none",
     link: "",
 };
-const { id, title, subtitle, bottomSweep: bottomSweepOverrides } = Astro.props;
-
+const { id: rawId, title, subtitle, bottomSweep: bottomSweepOverrides } = Astro.props;
+const id = rawId.toLowerCase();
 const bottomSweep: ElementData = compose(
     defaultBottomSweep,
     bottomSweepOverrides,
