@@ -1,8 +1,25 @@
 ---
+import type { ElementData } from "../utils/types.ts";
+import { compose } from "../utils/helpers.ts";
 interface Props {
     id: string;
+    title?: string;
+    subtitle?: string;
+    bottomSweep?: Partial<ElementData>;
 }
-const { id } = Astro.props;
+const defaultBottomSweep: ElementData = {
+    name: "003",
+    code: "542073",
+    sound: "audio2",
+    action: "none",
+    link: "",
+};
+const { id, title, subtitle, bottomSweep: bottomSweepOverrides } = Astro.props;
+
+const bottomSweep: ElementData = compose(
+    defaultBottomSweep,
+    bottomSweepOverrides,
+);
 ---
 
 <style>
@@ -81,7 +98,15 @@ const { id } = Astro.props;
         overflow: scroll;
         overscroll-behavior: contain;
         /* scrollbar-width: none; */
-        padding: 10px 15px;
+        padding-top: 10px;
+        padding-bottom: 10px;
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+
+    .info-panel .lcars-text-bar {
+        margin-top: 10px;
+        margin-bottom: calc(10px + var(--divider-height));
     }
 </style>
 
@@ -112,16 +137,32 @@ const { id } = Astro.props;
         </div>
     </div>
 
-    <div class="info-panel-content">
+    {title || subtitle ? (
+        <div class="lcars-text-bar justify-space-between">
+            <span>{title}</span>
+            <span>{subtitle}</span>
+        </div>
+    ) : null}
+    <div
+        class="info-panel-content"
+        style={title || subtitle ? "padding-top: 0;" : undefined}
+    >
         <slot />
     </div>
 
     <div class="info-panel-bottom-sweep wrap gap">
         <div class="left-frame-top">
             <button
-                onclick={`playSoundAndRedirect('', '')`}
                 class="panel-2 mod-tiny"
-            ></button>
+                data-info-panel-button
+                data-action={bottomSweep.action}
+                data-link={bottomSweep.link}
+            >
+                {bottomSweep.name}
+                {bottomSweep.code ? (
+                    <span class="hop">-{bottomSweep.code}</span>
+                ) : null}
+            </button>
         </div>
         <div class="right-frame-top">
             <div class="bar-panel first-bar-panel">
@@ -133,34 +174,6 @@ const { id } = Astro.props;
 </aside>
 
 <script>
-    // function setInfoPanelState(panel: HTMLElement, state: 'side' | 'fullscreen' | 'closed') {
-    //     panel.
-    //     switch (state) {
-    //         case 'side':
-
-    //             break;
-
-    //         default:
-    //             break;
-    //     }
-    // }
-
-    // const isMobile = () => window.matchMedia("(max-width: 780px)").matches;
-    // if (isMobile()) {
-    //     closeSideMenu();
-    // } else {
-    //     openSideMenu();
-    // }
-
-    // const sideMenuViewport = window.matchMedia("(max-width: 780px)");
-    // sideMenuViewport.addEventListener("change", (event) => {
-    //     if (event.matches) {
-    //         closeSideMenu();
-    //     } else {
-    //         openSideMenu();
-    //     }
-    // });
-
     function infoPanelUpdatePageLayoutResponsive(panel: HTMLElement) {
         const CONTENTLAYOUTCLASSMODIFIER = "full-screened-info-panel";
         const sideMenu = document.getElementById("side-menu");
@@ -202,6 +215,7 @@ const { id } = Astro.props;
         for (const panelElement of panels) {
             closeInfoPanel(panelElement);
         }
+        closeSideMenu();
         panel.dataset.state = "tmp-opening";
         infoPanelUpdatePageLayoutResponsive(panel);
     }
@@ -236,15 +250,15 @@ const { id } = Astro.props;
         );
         if (!trigger) return;
 
-        const root = trigger.closest<HTMLElement>("[data-info-panel-root]");
-        if (!root) return;
-
         switch (trigger.dataset.action) {
             case "close":
+                const root = trigger.closest<HTMLElement>("[data-info-panel-root]");
+                if (!root) return;
                 closeInfoPanel(root);
                 break;
 
             default:
+                playSound("audio2");
                 break;
         }
     });

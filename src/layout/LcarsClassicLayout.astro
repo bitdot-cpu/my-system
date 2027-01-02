@@ -568,7 +568,18 @@ const footerText = compose(
             <div class="wrap gap" id="gap">
                 <div class="left-frame">
                     <button
+                        onclick={`playSound('${panel1.sound}');toggleSideMenu();`}
+                        class="fixed-panel"
+                        id="side-menu-fixed-toggler"
+                        >
+                        <span class="hop" aria-hidden="true">
+                            {panel1.name}
+                        </span>
+                        &nbsp;{panel1.code}
+                    </button>
+                    <button
                         onclick={`topFunction(); playSound('${topButton.sound}')`}
+                        class="fixed-panel"
                         id="topBtn"
                     >
                         {topButton.code ? (
